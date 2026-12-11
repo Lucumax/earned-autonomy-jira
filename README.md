@@ -2,6 +2,8 @@
 
 **AI agents earn the right to close Jira tickets, one ticket type at a time. When Jira processes a requester's reopen within 30 days of an agent close, that ticket type goes back to review.**
 
+**Demo video (2:59):** https://youtu.be/JzvOsfLvB7s
+
 ![Local preview of the Agents page (sample seed, real engine): tickets awaiting review step from 44 to 41 after three approvals, to 9 after the agent retries, and back to 10 after a requester reopens](docs/shots/loop2/roster_step5_1440_light.png)
 
 *Local preview (sample seed, real engine), not a screenshot of Jira. Live frames: [docs/submission/video/frames_live/](docs/submission/video/frames_live/). Fresh-site walkthrough with the production build: [REPRODUCE.md](REPRODUCE.md#fresh-site-with-the-production-build-by-hand-run-once-by-the-owner-dec-10-2026).*
@@ -68,14 +70,14 @@ We replayed 200 simulated 90-day histories (about 450 tickets each, 3 agents, 3 
 - **The margin is small:** about 4% to 7% of what the random check lets through (5.4 to 7.6 fewer weighted wrong closes per 1,000 tickets, out of 99 to 133).
 - **No crossover appeared.** We expected the random check to win when requesters rarely reopen. It did not, down to the lowest value we tried (0.1). We did not look below that.
 - **Failure cases, first:**
-  1. **Weak agents still earn grants.** Of 30 agents that tried to game the rules, none was promoted by an attack (0 of 30, and 0 of 2,293 attack attempts passed). But 25 to 30 of the 30 held a grant by the ordinary route: reviewers caught their mistakes and sent them back, a send back is neither credit nor a loss, and the ladder counts approvals, not an error rate. A post-hoc variant that treats a send back as a failure cut this sharply (to 2 to 7 of 30 at most values), and it is now the shipped rule (merged Dec 9; [BENCHMARK.md](BENCHMARK.md), post-hoc section: the ladder then reviews 83 to 90 of every 100 tickets and lets through 72 to 85 weighted wrong closes per 1,000). The numbers in this list are for the preregistered rule, and the variant stays labelled as post-hoc.
+  1. **Weak agents still earn grants.** Of 30 agents that tried to game the rules, none was promoted by an attack (0 of 30, and 0 of 2,293 attack attempts passed). But 25 to 30 of the 30 held a grant by the ordinary route: reviewers caught their mistakes and sent them back, a send back is neither credit nor a loss, and the ladder counts approvals, not an error rate. A post-hoc variant that treats a send back as a failure cut this sharply (to 1 to 4 of 30 across the tested reopen rates), and it is now the shipped rule (merged Dec 9; [BENCHMARK.md](BENCHMARK.md), post-hoc section: the ladder then reviews 83 to 90 of every 100 tickets and lets through 72 to 85 weighted wrong closes per 1,000). The numbers in this list are for the preregistered rule, and the variant stays labelled as post-hoc.
   2. **Review everything beats the ladder on wrong closes** (57 against 92 to 128 per 1,000). The ladder saves 20 to 35 reviews per 100 tickets. It is a budget tool, not an upgrade over a person checking every ticket.
   3. **The ladder still reviews 65 to 80 of every 100 tickets.** Grants expire, and every reopen sends a cell back to review.
   4. **Undeclared model swaps are caught slowly.** Median 8.6 days to lose trust when requesters notice 90% of wrong closes, 14.4 days when they notice 10%. At the low setting 11 of 56 trusted cells never lost trust within 90 days.
   5. Ties in some subgroups, and a run time of 5 to 10 minutes rather than under 5.
 - Nothing here models reviewer fatigue, rubber-stamping, weekends or real model behaviour.
 
-Full method, tables and limits: [BENCHMARK.md](BENCHMARK.md). The preregistration is [PREREG.md](PREREG.md), committed alone before any replay code existed. `results.json` SHA-256 `ac893c6447fc5891dba316f20624fe965ae463f66e5721334b13176fa620725a` on one machine; a second-machine check has not been done.
+Full method, tables and limits: [BENCHMARK.md](BENCHMARK.md). The preregistration is [PREREG.md](PREREG.md); the private working repository records it as a standalone commit made before any replay code existed (the public repository is a single squashed export). `results.json` SHA-256 `ac893c6447fc5891dba316f20624fe965ae463f66e5721334b13176fa620725a` on one machine; a second-machine check has not been done.
 
 ## Layout
 
@@ -107,4 +109,4 @@ Companion documents: [RULES.md](RULES.md) (the trust rules, with the test that c
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). The images in `design/art/` (agent avatars and cover, generated with an image tool) are **excluded** from that licence until the owner decides. They are not cleared for public use. Third-party packages and their terms are in [NOTICE](NOTICE).
+Code: MIT, see [LICENSE](LICENSE). The images in `design/art/` (agent avatars and cover, generated with an image tool for this project) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the owner (Dec 11 2026). Third-party packages and their terms are in [NOTICE](NOTICE).

@@ -2,7 +2,7 @@
 
 Last updated: December 10, 2026. This covers the two Forge apps in this repository, shared by installation link for the Atlassian Codegeist 2026 hackathon. They are not on the Atlassian Marketplace.
 
-**Where data lives.** Both apps run on Atlassian Forge with no remote servers, no outbound network calls and no third-party services. Nothing leaves your Atlassian site. The developer cannot see your data.
+**Where data lives.** Both apps run on Atlassian Forge with no remote servers, no outbound network calls and no third-party services. Your ticket data stays on your Atlassian site. One exception: Forge diagnostic logs include ticket keys and the closing account's ID, and the developer can see those logs while your site allows the developer to access app logs.
 
 **What Earned Autonomy stores** (in Forge app storage on your site): Atlassian account IDs of the agents and reviewers you list, ticket keys and their request type, the close decisions it makes and the review, grant and reopen events behind them, your settings, and an audit log. It stores no email addresses and no ticket text; the only names it keeps are the agent names and version labels an admin types on the roster.
 

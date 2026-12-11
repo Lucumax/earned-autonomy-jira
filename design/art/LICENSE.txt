@@ -1,0 +1,3 @@
+The images in this folder (agent avatars and cover for Earned Autonomy for Jira, generated with an image tool for this project) are released by the owner under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "Earned Autonomy for Jira, Lucumax".

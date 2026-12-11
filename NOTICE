@@ -31,8 +31,8 @@ Tools (not dependencies)
 
 Images
   design/art/ holds agent avatars and a cover generated with an image tool, with the prompts used.
-  Original prompts; no named artist or brand is imitated. They are not part of the code licence and
-  have not had an originality check or the owner's approval for public use.
+  Original prompts; no named artist or brand is imitated. They are not part of the code licence;
+  the owner released them under CC BY 4.0 on Dec 11 2026 (design/art/LICENSE.txt).
 
 Atlassian, Jira, Jira Service Management, Forge and Rovo are trademarks of Atlassian. This project is
 not made, endorsed or reviewed by Atlassian.

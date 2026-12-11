@@ -4,6 +4,16 @@ Short answer: steps 1 to 4 need only Node and take a few minutes plus the replay
 
 Run everything from the repository root unless a step says otherwise.
 
+## For judges: start here
+
+You need a Jira Cloud site with Jira Service Management where you are a site admin, and about 20 minutes. No CLI needed.
+
+1. Install both apps from the installation links in step 1 of [Fresh site with the production build](#fresh-site-with-the-production-build-by-hand-run-once-by-the-owner-dec-10-2026) (Earned Autonomy and Kestrel, production 2.1.0).
+2. The sample project must be a **company-managed** Jira Service Management project (key HELP, name Employee Help). Load demo data creates it, or tells you to create it.
+3. In that project's workflow: put the "Earned Autonomy close gate" validator on **every transition into Done**, make sure customers (portal users) cannot move a request to Done themselves, publish the workflow, and check that a Done request can be reopened to In Progress from Jira's status menu.
+4. Follow steps 2 to 6 of the fresh-site walkthrough below. Version 2.1.0 also offers guided setup on the admin page (Quick start, Prepare the demo workflow); that was tested on our development site, and the manual steps are the path tested on a fresh production install.
+5. The reopen must come from the request's reporter. One account cannot approve a request it filed, so use a second account that is an agent on the HELP service project as the reviewer who closes the reopened request.
+
 ## Requirements
 
 - Node 24 (the apps declare the `nodejs24.x` runtime) and npm.
