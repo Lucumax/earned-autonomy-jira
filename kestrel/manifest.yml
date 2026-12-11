@@ -1,0 +1,31 @@
+# Kestrel: a SCRIPTED ACTOR, not an AI. A separate tiny Forge app with its own app account.
+# It performs Jira transitions `asApp()` so the governance app sees a real agent identity (probe 2).
+# It has NO storage scope and never reads the governance app's storage. No remotes, no egress.
+modules:
+  jira:issuePanel:
+    - key: kestrel-panel
+      title: Kestrel (SCRIPTED ACTOR)
+      icon: resource:kestrel-assets;icon.svg
+      resource: kestrel-ui
+      render: native
+      resolver:
+        function: kestrel-resolver
+  function:
+    - key: kestrel-resolver
+      handler: index.handler
+resources:
+  - key: kestrel-ui
+    path: src/frontend/index.tsx
+  - key: kestrel-assets
+    path: static
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+app:
+  id: ari:cloud:ecosystem::app/2685ea59-7e34-488b-be73-3b965e38cd78
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64

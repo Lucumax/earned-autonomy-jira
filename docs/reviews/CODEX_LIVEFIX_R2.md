@@ -1,0 +1,24 @@
+Reviewed `3bd5623..732bc91` read-only. The type check and all 590 tests passed. I reproduced the four blockers below with in-memory fakes.
+
+| Item | Verdict |
+|---|---|
+| 2 | **PARTLY CLOSED.** Time zone has its own key. Admin view still writes names and bootstrap admins, and settings saves can race. [admin.ts:189](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/admin.ts:189>) |
+| 3 | **PARTLY CLOSED.** The issue read protects existing assignees. Hand-back can use an earlier assignment. [actions.ts:85](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/kestrel/src/actions.ts:85>) |
+| 4 | **PARTLY CLOSED.** Legacy keys resolve to IDs, but missing summary or ID can still permit deletion. Require the expected title and a resolved ID before DELETE. [seed.ts:464](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:464>) |
+| 5 | **PARTLY CLOSED.** Label retries work. Recovery and lease ownership remain unsafe. [seed.ts:224](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:224>) |
+| 6 | **PARTLY CLOSED.** Failed reads and deletes stay retryable. Reset can drop a recovered, unlabelled request. [seed.ts:503](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:503>) |
+| 7 | **PARTLY CLOSED.** History closing advances and Kestrel stops after at most 30 calls. Reset’s bypass cleanup and rebuild still need budgeted checkpoints. [actions.ts:211](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/kestrel/src/actions.ts:211>), [seed.ts:549](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:549>) |
+| 8 | **PARTLY CLOSED.** Synthetic endpoints say “Now.” Stored points can still cite an unrelated reopen. [payload.ts:137](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/static/agents-ui/src/payload.ts:137>) |
+| 9 | **CLOSED.** Out-of-range loss times are omitted. [text.ts:14](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/engine/text.ts:14>) |
+
+### New blockers and majors
+
+- **Blocker — Configuration merge restores revoked authority.** A removes X while B adds Y from `[X]`. B replaces the whole allowlist with `[X,Y]`. Reviewer edits collide too. A reused object can also resurrect a deleted `seedPhase`, and a rebuild can publish old config against a newer ledger head. Apply membership edits under a shared config/gate revision and refresh snapshots by replacement. [store.ts:201](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/store.ts:201>), [store.ts:368](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/store.ts:368>)
+- **Blocker — Expired lease can admit two holders.** Both callers read the expired record. The second deletes the first caller’s new lease and acquires its own. Use atomic owner-checked takeover and release. Check remaining lease time before starting Jira writes and reconcile in-flight writes after expiry. [seed.ts:107](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:107>)
+- **Blocker — Title recovery can delete someone’s ticket.** After an ambiguous POST, Load adopts the first matching human ticket or old sample, labels it, and makes it eligible for Reset. Persist a per-attempt token before POST and recover only a verified, unique match. [seed.ts:138](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:138>)
+- **Blocker — Hand-back changes a correctly assigned ticket.** A person assigned Kestrel five seconds ago. Kestrel’s repeat PUT is a no-op, yet it assigns the ticket to the former owner. Skip the PUT when already assigned to Kestrel. Otherwise verify the changelog entry belongs to this claim and recheck current ownership before hand-back. [actions.ts:96](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/kestrel/src/actions.ts:96>)
+- **Major — Reset drops an orphan.** POST creates a request but loses its reply. Reset finds it unlabelled, skips it, and clears the mapping. Retain it for retry until ownership and disposition are verified. [seed.ts:508](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:508>)
+- **Major — Phase inference skips history.** An older load timed out after saving `demoLoadedAt` but before appending events. The upgraded loader jumps to closing. Verify that seed history exists before resuming there. [seed.ts:125](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/src/forge/seed.ts:125>)
+- **Major — Chart misattributes losses.** Another cell’s reopen can label Kestrel VPN’s expiry. Match the charted agent and ticket type within the interval and drop the earlier-ticket fallback. [payload.ts:167](<C:/Walter/AI Agents/Lucumax/earned-autonomy-jira/static/agents-ui/src/payload.ts:167>)
+
+**FIX FIRST (4 blockers)**

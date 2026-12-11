@@ -1,0 +1,19 @@
+Reviewed `d1d061d..014e87b` read-only. All 619 tests passed with Vitest’s native config loader. Type check passed. Findings below use in-memory reproductions or execution traces.
+
+- **Config — NOT CLOSED, BLOCKER.** `src/forge/store.ts:415` reads config before the CAS revision. A rebuild reads X as allowed, another commit revokes X, then the rebuild reads the newer head and restores X in the gate. Read config under the same revision used for CAS and retry on mismatch. A6 verifies migration of 2.16.0’s separate `tz`. Earlier embedded values still read.
+- **Lease — NOT CLOSED, BLOCKER.** `src/forge/seed.ts:324` starts label writes after a POST returns with seven seconds left. Setup and read-before-DELETE have the same gap. Check the deadline immediately before each Jira write and condition progress saves on lease ownership.
+- **Title recovery — NOT CLOSED, BLOCKER.** `src/forge/seed.ts:168` accepts an exact app-created match from five seconds before an ambiguous POST that created nothing. Load labels the older ticket and Reset deletes it. Require a persisted per-attempt identifier.
+- **Kestrel hand-back — NOT CLOSED, BLOCKER.** `kestrel/src/actions.ts:117` accepts an older Kestrel-authored entry. Kestrel reads an unassigned ticket, claims it, receives stale person-to-Kestrel history, and assigns the prior owner. Require proof that the entry belongs to this claim before handing back.
+- **Reset orphan — NOT CLOSED, MAJOR.** `src/forge/seed.ts:572` drops a lost POST’s pending slot after 90 seconds if Jira search still omits the ticket. Reset reports success. Keep and name unresolved slots until their disposition is verified.
+- **Legacy history — NOT CLOSED, MAJOR.** `src/forge/seed.ts:239` treats one surviving SEED event as a complete projection. Upgrade after the first history batch commits and Load skips the remainder. Check every expected event ID and replay missing events.
+- **Chart loss — NOT CLOSED, MAJOR.** `static/agents-ui/src/payload.ts:147` accepts another cell’s explicit reopen step when the focused grant expires. At line 158, an unexplained 42→41 snapshot also says “Left the queue.” Require event evidence for either caption or show “Now.”
+- **Admin view — NOT CLOSED, BLOCKER.** `src/forge/admin.ts:218` shows both concurrent first openers admin controls. At line 290, the bootstrap loser can still add itself as granter. Check committed membership before rendering controls and within the privileged write.
+- **Delete guard — CLOSED.** `src/forge/seed.ts:500` requires a resolved ID, exact title, sample project, SAMPLE label, and slot mapping before DELETE.
+- **Reset budget — NOT CLOSED, BLOCKER.** `src/forge/seed.ts:558` resumes at bypass after an intervening Load creates tickets, then clears their mappings. The full rebuild at line 636 can also time out and restart from scratch. Block Load while a Reset tally exists, keep Reset enabled, and checkpoint rebuild chunks.
+- **Parallel Grant — BLOCKER.** `src/forge/reconcile.ts:71` captures ticket B’s history while A is pending. B reopens before A returns and its trigger lags. Grant succeeds. Reading B after the reopen rejects it. Recheck proposal-ticket histories after the batch before committing.
+
+Grant and panel buttons clear busy on rejection through `RosterView.tsx:142` and `PanelView.tsx:87`.
+
+A2–A4 verify atomic writes and retry for **A1**, with the read gap above. Owner-checked CAS proves takeover and release for **B1/B2**. **C2** has C1 for uniqueness and explicit creator filtering, with the time gap above. **F2b** has the legacy cutoff at `snapshot.ts:88` and F2’s filtering check. F2b’s two initial bind points would fold together even without the cutoff.
+
+**FIX FIRST (7 blockers)**

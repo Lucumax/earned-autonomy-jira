@@ -1,0 +1,360 @@
+{
+ "script": "../VIDEO_SCRIPT.md",
+ "frames_dir": "frames_live",
+ "pad_seconds": 0.5,
+ "crossfade_seconds": 0.3,
+ "tag": "Recorded live · Jira test site · Dec 10 2026",
+ "lower_third": "Earned Autonomy for Jira · Kestrel is a script playing an AI agent · Sample tickets",
+ "shots": [
+  {
+   "id": "d01",
+   "time": "0:00",
+   "lower_third": true,
+   "images": [
+    {
+     "file": "f01_help164_kestrel_panel.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      530
+     ],
+     "frac": 0.35,
+     "on_screen": [
+      "Kestrel",
+      "SCRIPTED ACTOR"
+     ],
+     "chip": "HELP-164 · Leo's VPN ticket"
+    },
+    {
+     "file": "f02_help164_refused.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      545
+     ],
+     "on_screen": [
+      "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for VPN."
+     ],
+     "chip": "HELP-164 · Leo's VPN ticket"
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "time": "0:12",
+   "images": [
+    {
+     "file": "f03_agents_44.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      506
+     ],
+     "on_screen": [
+      "44 tickets awaiting review"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "time": "0:18",
+   "images": [
+    {
+     "file": "f05_roster_0of3.jpg",
+     "crop": [
+      400,
+      130,
+      780,
+      330
+     ],
+     "on_screen": [
+      "VPN",
+      "Needs review",
+      "0 of 3 approved"
+     ],
+     "chip": "VPN · 0 of 3 approved"
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "time": "0:25",
+   "images": [
+    {
+     "file": "f06_help124_needs_review.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      640
+     ],
+     "frac": 0.6,
+     "on_screen": [
+      "Approve"
+     ],
+     "chip": "HELP-124 · a VPN approval"
+    },
+    {
+     "file": "f07_help124_approved.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      510
+     ],
+     "on_screen": [
+      "Future VPN tickets require review"
+     ],
+     "chip": "HELP-124 · a VPN approval"
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "time": "0:31",
+   "images": [
+    {
+     "file": "f08_agents_41.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      610
+     ],
+     "on_screen": [
+      "41 tickets awaiting review",
+      "44 -> 41 after 3 approvals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "time": "0:34",
+   "images": [
+    {
+     "file": "f09_proposal.jpg",
+     "crop": [
+      386,
+      540,
+      1198,
+      662
+     ],
+     "frac": 0.55,
+     "on_screen": [
+      "Kestrel can now be allowed to close VPN tickets",
+      "3 of 3 approved by a person and not reopened",
+      "Let Kestrel close VPN tickets"
+     ]
+    },
+    {
+     "file": "f10_granted.jpg",
+     "crop": [
+      386,
+      478,
+      1198,
+      595
+     ],
+     "on_screen": [
+      "Granted. The record keeps who granted it and the reviews that earned it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "time": "0:45",
+   "images": [
+    {
+     "file": "f11_retry_32_9.jpg",
+     "crop": [
+      355,
+      405,
+      885,
+      665
+     ],
+     "on_screen": [
+      "Kestrel closed 32 and was refused on 9.",
+      "HELP-158 to 163",
+      "Spot check: a reviewer checks this one.",
+      "(caption) 32 closed, 6 fixed demo spot checks, 3 Hardware tickets"
+     ],
+     "caption": "32 closed · 6 fixed demo spot checks · 3 Hardware tickets still need review"
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "time": "0:57",
+   "images": [
+    {
+     "file": "f13_chart_41_9.jpg",
+     "crop": [
+      660,
+      130,
+      1198,
+      470
+     ],
+     "on_screen": [
+      "44",
+      "41 after 3 approvals",
+      "grant",
+      "9 after Kestrel retries"
+     ],
+     "chip": "Tickets awaiting review"
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "time": "1:01",
+   "images": [
+    {
+     "file": "f14_help164_closed_by_kestrel.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      665
+     ],
+     "on_screen": [
+      "HELP-164",
+      "Trusted close",
+      "Closed by Kestrel. Counts as a Trusted close."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "time": "1:07",
+   "images": [
+    {
+     "file": "f15_reopen_menu.jpg",
+     "crop": [
+      930,
+      115,
+      1170,
+      262
+     ],
+     "on_screen": [
+      "Reopened",
+      "In Progress"
+     ],
+     "chip": "HELP-164 · Leo reopens",
+     "frac": 0.6
+    },
+    {
+     "file": "f16_reopened.jpg",
+     "crop": [
+      930,
+      115,
+      1250,
+      165
+     ],
+     "chip": "HELP-164 · Leo reopens",
+     "on_screen": [
+      "In Progress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d11",
+   "time": "1:10",
+   "images": [
+    {
+     "file": "f17_help166_refused_names_164.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      515
+     ],
+     "on_screen": [
+      "Kestrel can't close this ticket. Needs review again: HELP-164 was reopened by its requester at 5:44 PM EST."
+     ],
+     "chip": "HELP-166 · another VPN ticket"
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "time": "1:18",
+   "images": [
+    {
+     "file": "f21_agents_10.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      620
+     ],
+     "frac": 0.45,
+     "on_screen": [
+      "10 tickets awaiting review",
+      "9 -> 10 after HELP-164's requester reopens"
+     ]
+    },
+    {
+     "file": "f22_chart_10.jpg",
+     "crop": [
+      618,
+      165,
+      1198,
+      470
+     ],
+     "on_screen": [
+      "10",
+      "amber marker"
+     ],
+     "chip": "Tickets awaiting review"
+    }
+   ]
+  },
+  {
+   "id": "d13",
+   "time": "1:27",
+   "images": [
+    {
+     "file": "f24_help164_panel_before_reopen_card.jpg",
+     "crop": [
+      372,
+      100,
+      866,
+      505
+     ],
+     "chip": "HELP-164 · One test account plays Leo and Maya",
+     "on_screen": [
+      "Earned Autonomy",
+      "Needs review",
+      "Kestrel · VPN",
+      "Kestrel's VPN tickets need review again",
+      "HELP-164 reopened by requester, 5:44 PM EST",
+      "You filed this request, so a different reviewer must approve it.",
+      "Before the reopen · Trusted close"
+     ]
+    }
+   ],
+   "min_seconds": 6
+  }
+ ],
+ "end_card": {
+  "seconds": 5.0,
+  "background": "#0B4F4A",
+  "title": "Earned Autonomy for Jira",
+  "tagline": "Agents earn the right to close, one ticket type at a time.",
+  "disclosures": [
+   "Built on Atlassian Forge",
+   "Recorded live on a Jira test site, Dec 10 2026",
+   "Sample tickets; one account plays Maya and Leo",
+   "Kestrel is a scripted actor, not an AI",
+   "Synthetic voice",
+   "Not affiliated with Atlassian"
+  ]
+ }
+}

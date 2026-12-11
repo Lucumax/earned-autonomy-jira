@@ -1,0 +1,6 @@
+You are an independent reviewer (different model family from the authors). Read-only: do not edit any file.
+Repository: current directory. Review d1d061d..014e87b only: the fixes for your round 2 (docs/reviews/CODEX_LIVEFIX_R2.md), decided in docs/briefs/LIVEFIX_R2.md and logged in docs/reviews/LIVEFIX_LOG.md (Round 2). This is the last planned round: report only what can cause wrong authority, lost or deleted data, a stuck demo or a false statement on screen.
+1. For each of the four blockers and three majors, and the admin view, delete-guard and Reset-budget items: CLOSED or NOT CLOSED, with file:line and, if not closed, a concrete failing sequence you reproduced with an in-memory fake or traced step by step.
+2. New defects in the diff: Store.updateConfig (retry, gate rebuilt and committed with config, records written by 2.16.0 and earlier), the lease, Reset's persisted step, the parallel reads on the grant path (can a grant now pass on a stale view?), chart folding (can a label become untrue?), busy buttons that stay disabled after an error.
+3. The worker says A1, B1, B2, C2 and F2b passed on the old code too. Say whether those fixes are proven by anything else.
+Run the test suite if you can. Each finding: BLOCKER, MAJOR or MINOR, file:line, scenario, smallest fix. No style. End with SHIP or FIX FIRST (blocker count). Under 600 words.

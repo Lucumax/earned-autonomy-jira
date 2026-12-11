@@ -1,0 +1,84 @@
+# Earned Autonomy for Jira: governance app.
+# Module keys, fields and scopes were read from developer.atlassian.com on 2026-12-08;
+# see docs/reports/FORGE_REPORT.md for the page list and the V/I tag on each line.
+# No `remotes`, no `permissions.external`, no `fetch.backend`: the app runs on Atlassian only (spec 4, EA-10).
+modules:
+  jira:workflowValidator:
+    - key: close-gate
+      name: Earned Autonomy close gate
+      description: Decides who may move a ticket into Done. People are never blocked;
+        an AI agent closes only what it has earned.
+      function: validator-fn
+  jira:projectPage:
+    - key: agents-page
+      title: Agents
+      resource: agents-ui
+      resolver:
+        function: resolver-fn
+  jira:issuePanel:
+    - key: agent-panel
+      title: Earned Autonomy
+      icon: resource:agents-ui;icon.svg
+      resource: agents-ui
+      resolver:
+        function: resolver-fn
+  jira:adminPage:
+    - key: admin-page
+      title: Earned Autonomy
+      resource: admin-ui
+      render: native
+      resolver:
+        function: resolver-fn
+  trigger:
+    - key: issue-events
+      function: trigger-fn
+      events:
+        - avi:jira:updated:issue
+        - avi:jira:assigned:issue
+  scheduledTrigger:
+    - key: reconcile-daily
+      function: reconcile-fn
+      interval: day
+  function:
+    - key: validator-fn
+      handler: index.validator
+    - key: trigger-fn
+      handler: index.onIssueEvent
+    - key: reconcile-fn
+      handler: index.reconcile
+      timeoutSeconds: 300
+    - key: resolver-fn
+      handler: index.handler
+resources:
+  - key: agents-ui
+    path: static/agents-ui/build
+  - key: admin-ui
+    path: src/admin/index.tsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:servicedesk-customer
+    - manage:jira-configuration
+app:
+  id: ari:cloud:ecosystem::app/4bf62981-307e-448b-9b23-b7a4c0ab043c
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  storage:
+    entities:
+      - name: ledger-head
+        attributes:
+          seq:
+            type: integer
+          version:
+            type: integer
+          count:
+            type: integer
+          digest:
+            type: string

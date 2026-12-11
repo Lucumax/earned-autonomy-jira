@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" role="img" aria-labelledby="t d" font-family="system-ui, Segoe UI, Arial, sans-serif">
+<title id="t">REPLAY: weighted wrong closes reaching requesters against p_detect</title>
+<desc id="d">Four lines: no gate, review everything, random spot check at matched budget, and the ladder, at p_review 0.8. Simulated tickets.</desc>
+<rect width="820" height="520" fill="#fafaf9"/>
+<text x="78" y="30" font-size="17" font-weight="600" fill="#1c1917">Weighted wrong closes reaching requesters, per 1,000 tickets</text>
+<text x="78" y="50" font-size="12" fill="#44403c">Lower is better. 200 histories of 90 days, p_review 0.8, 95% bootstrap bars. Engine 8b6f7af.</text>
+<text x="78" y="66" font-size="12" fill="#44403c">Reviews per 100 tickets: ladder and random 65 (p_detect 0.1) to 80 (p_detect 0.9); review everything 100; no gate 0.</text>
+<rect x="704" y="14" width="92" height="26" rx="4" fill="#fef3c7" stroke="#b45309"/>
+<text x="750" y="32" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">REPLAY</text>
+<line x1="78" x2="796" y1="370" y2="370" stroke="#e7e5e4"/>
+<text x="70" y="374" font-size="11" text-anchor="end" fill="#44403c">0</text>
+<line x1="78" x2="796" y1="322.3333333333333" y2="322.3333333333333" stroke="#e7e5e4"/>
+<text x="70" y="326.3333333333333" font-size="11" text-anchor="end" fill="#44403c">50</text>
+<line x1="78" x2="796" y1="274.6666666666667" y2="274.6666666666667" stroke="#e7e5e4"/>
+<text x="70" y="278.6666666666667" font-size="11" text-anchor="end" fill="#44403c">100</text>
+<line x1="78" x2="796" y1="227" y2="227" stroke="#e7e5e4"/>
+<text x="70" y="231" font-size="11" text-anchor="end" fill="#44403c">150</text>
+<line x1="78" x2="796" y1="179.33333333333334" y2="179.33333333333334" stroke="#e7e5e4"/>
+<text x="70" y="183.33333333333334" font-size="11" text-anchor="end" fill="#44403c">200</text>
+<line x1="78" x2="796" y1="131.66666666666666" y2="131.66666666666666" stroke="#e7e5e4"/>
+<text x="70" y="135.66666666666666" font-size="11" text-anchor="end" fill="#44403c">250</text>
+<line x1="78" x2="796" y1="84" y2="84" stroke="#e7e5e4"/>
+<text x="70" y="88" font-size="11" text-anchor="end" fill="#44403c">300</text>
+<text x="78" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.1</text>
+<text x="167.75" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.2</text>
+<text x="257.5" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.3</text>
+<text x="347.25000000000006" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.4</text>
+<text x="437" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.5</text>
+<text x="526.75" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.6</text>
+<text x="616.4999999999999" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.7</text>
+<text x="706.25" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.8</text>
+<text x="796" y="388" font-size="11" text-anchor="middle" fill="#44403c">0.9</text>
+<line x1="481.875" x2="481.875" y1="84" y2="370" stroke="#a8a29e" stroke-dasharray="3 3"/>
+<text x="485.875" y="96" font-size="10" fill="#57534e">pass line applies from here</text>
+<text x="437" y="408" font-size="12" text-anchor="middle" fill="#292524">p_detect: share of wrong closes that requesters reopen</text>
+<text transform="translate(18 227) rotate(-90)" font-size="12" text-anchor="middle" fill="#292524">Weighted wrong closes per 1,000 tickets</text>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="2 4" points="78.0,106.3 167.8,106.3 257.5,106.3 347.3,106.3 437.0,106.3 526.8,106.3 616.5,106.3 706.3,106.3 796.0,106.3"/>
+<line x1="78.0" x2="78.0" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="78.0" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="167.8" x2="167.8" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="167.8" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="257.5" x2="257.5" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="257.5" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="347.3" x2="347.3" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="347.3" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="437.0" x2="437.0" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="437.0" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="526.8" x2="526.8" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="526.8" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="616.5" x2="616.5" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="616.5" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="706.3" x2="706.3" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="706.3" cy="106.3" r="3.5" fill="#6b7280"/>
+<line x1="796.0" x2="796.0" y1="116.2" y2="96.5" stroke="#6b7280" stroke-opacity="0.55"/>
+<circle cx="796.0" cy="106.3" r="3.5" fill="#6b7280"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 4" points="78.0,315.2 167.8,315.2 257.5,315.2 347.3,315.2 437.0,315.2 526.8,315.2 616.5,315.2 706.3,315.2 796.0,315.2"/>
+<line x1="78.0" x2="78.0" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="78.0" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="167.8" x2="167.8" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="167.8" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="257.5" x2="257.5" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="257.5" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="347.3" x2="347.3" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="347.3" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="437.0" x2="437.0" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="437.0" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="526.8" x2="526.8" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="526.8" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="616.5" x2="616.5" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="616.5" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="706.3" x2="706.3" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="706.3" cy="315.2" r="3.5" fill="#2563eb"/>
+<line x1="796.0" x2="796.0" y1="318.2" y2="312.3" stroke="#2563eb" stroke-opacity="0.55"/>
+<circle cx="796.0" cy="315.2" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5"  points="78.0,243.0 167.8,249.3 257.5,254.2 347.3,258.7 437.0,263.4 526.8,266.7 616.5,270.1 706.3,273.1 796.0,275.8"/>
+<line x1="78.0" x2="78.0" y1="248.0" y2="237.8" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="78.0" cy="243.0" r="3.5" fill="#d97706"/>
+<line x1="167.8" x2="167.8" y1="254.0" y2="244.5" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="167.8" cy="249.3" r="3.5" fill="#d97706"/>
+<line x1="257.5" x2="257.5" y1="258.9" y2="249.5" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="257.5" cy="254.2" r="3.5" fill="#d97706"/>
+<line x1="347.3" x2="347.3" y1="263.2" y2="254.3" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="347.3" cy="258.7" r="3.5" fill="#d97706"/>
+<line x1="437.0" x2="437.0" y1="267.8" y2="259.0" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="437.0" cy="263.4" r="3.5" fill="#d97706"/>
+<line x1="526.8" x2="526.8" y1="270.8" y2="262.6" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="526.8" cy="266.7" r="3.5" fill="#d97706"/>
+<line x1="616.5" x2="616.5" y1="274.0" y2="266.1" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="616.5" cy="270.1" r="3.5" fill="#d97706"/>
+<line x1="706.3" x2="706.3" y1="276.7" y2="269.2" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="706.3" cy="273.1" r="3.5" fill="#d97706"/>
+<line x1="796.0" x2="796.0" y1="279.3" y2="271.9" stroke="#d97706" stroke-opacity="0.55"/>
+<circle cx="796.0" cy="275.8" r="3.5" fill="#d97706"/>
+<polyline fill="none" stroke="#047857" stroke-width="2.5"  points="78.0,248.2 167.8,256.1 257.5,261.1 347.3,265.9 437.0,270.1 526.8,273.8 616.5,277.2 706.3,280.1 796.0,282.6"/>
+<line x1="78.0" x2="78.0" y1="252.9" y2="243.4" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="78.0" cy="248.2" r="3.5" fill="#047857"/>
+<line x1="167.8" x2="167.8" y1="260.3" y2="251.9" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="167.8" cy="256.1" r="3.5" fill="#047857"/>
+<line x1="257.5" x2="257.5" y1="265.2" y2="257.0" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="257.5" cy="261.1" r="3.5" fill="#047857"/>
+<line x1="347.3" x2="347.3" y1="269.9" y2="262.1" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="347.3" cy="265.9" r="3.5" fill="#047857"/>
+<line x1="437.0" x2="437.0" y1="273.8" y2="266.3" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="437.0" cy="270.1" r="3.5" fill="#047857"/>
+<line x1="526.8" x2="526.8" y1="277.5" y2="270.3" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="526.8" cy="273.8" r="3.5" fill="#047857"/>
+<line x1="616.5" x2="616.5" y1="280.6" y2="273.9" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="616.5" cy="277.2" r="3.5" fill="#047857"/>
+<line x1="706.3" x2="706.3" y1="283.3" y2="276.9" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="706.3" cy="280.1" r="3.5" fill="#047857"/>
+<line x1="796.0" x2="796.0" y1="285.6" y2="279.6" stroke="#047857" stroke-opacity="0.55"/>
+<circle cx="796.0" cy="282.6" r="3.5" fill="#047857"/>
+<line x1="78" x2="112" y1="428" y2="428" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="2 4"/>
+<text x="122" y="432" font-size="12" fill="#1c1917">No gate</text>
+<line x1="78" x2="112" y1="448" y2="448" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 4"/>
+<text x="122" y="452" font-size="12" fill="#1c1917">Review everything</text>
+<line x1="78" x2="112" y1="468" y2="468" stroke="#d97706" stroke-width="2.5" />
+<text x="122" y="472" font-size="12" fill="#1c1917">Random spot check (matched budget)</text>
+<line x1="78" x2="112" y1="488" y2="488" stroke="#047857" stroke-width="2.5" />
+<text x="122" y="492" font-size="12" fill="#1c1917">Ladder (Standard)</text>
+<text x="78" y="512" font-size="10" fill="#57534e">REPLAY: simulated tickets and our own error-rate assumptions (PREREG.md), not a real desk. Same streams for every policy.</text>
+</svg>

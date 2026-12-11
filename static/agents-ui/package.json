@@ -1,0 +1,27 @@
+{
+  "name": "earned-autonomy-agents-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Forge Custom UI for Earned Autonomy: roster page and issue panel, plus a local preview",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8790 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "shots": "node scripts/shots.mjs",
+    "busy": "node scripts/busy-check.mjs"
+  },
+  "dependencies": {
+    "@forge/bridge": "^7.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

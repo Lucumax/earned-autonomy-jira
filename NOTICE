@@ -1,0 +1,38 @@
+Third-party notices: Earned Autonomy for Jira
+
+Copyright (c) 2026 Walter Guevara. Our own code is MIT, see LICENSE.
+
+This list covers the direct dependencies named in package.json, kestrel/package.json and
+static/agents-ui/package.json. The licence of each was read from the installed package's own
+package.json on 9 Dec 2026. Packages pulled in indirectly are listed in the package-lock.json files
+and have not been reviewed one by one. Nothing is copied into this repository from them.
+
+Runs inside the Forge apps (runtime dependencies)
+  @forge/api 8.6.0, @forge/bridge 7.5.0, @forge/kvs 2.1.4, @forge/react 12.6.1, @forge/resolver 2.0.2
+    Copyright (c) 2026 Atlassian. Not an open-source licence. Use is under the Atlassian Developer
+    Terms (https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/),
+    as stated in each package's LICENSE.txt.
+  react 18.3.1, react-dom 18.3.1 (static/agents-ui): MIT
+
+Build and test only (development dependencies; not shipped in the apps)
+  vitest 5.1.2: MIT
+  fast-check 4.11.0: MIT
+  rolldown 1.4.0: MIT
+  yaml 2.9.1: ISC
+  typescript 7.0.2: Apache-2.0
+  @types/node 26.6.11: MIT
+  @types/react 18.3.32: MIT
+  @types/react-dom 18.3.7 (static/agents-ui): MIT
+  vite 8.4.2 and @vitejs/plugin-react 6.3.1 (static/agents-ui): MIT
+  playwright 1.65.2 (static/agents-ui, screenshots only): Apache-2.0
+
+Tools (not dependencies)
+  Atlassian Forge CLI 14.2.0 is used to lint, deploy and install. It is not part of this repository.
+
+Images
+  design/art/ holds agent avatars and a cover generated with an image tool, with the prompts used.
+  Original prompts; no named artist or brand is imitated. They are not part of the code licence and
+  have not had an originality check or the owner's approval for public use.
+
+Atlassian, Jira, Jira Service Management, Forge and Rovo are trademarks of Atlassian. This project is
+not made, endorsed or reviewed by Atlassian.

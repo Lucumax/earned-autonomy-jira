@@ -1,0 +1,57 @@
+[
+ {
+  "id": "b01",
+  "t": "0:00",
+  "text": "Leo needs VPN on his first day. Kestrel, a scripted stand-in for an AI agent, tries to close his ticket."
+ },
+ {
+  "id": "b02",
+  "t": "0:07",
+  "text": "Jira says no. Kestrel hasn't earned the right to close VPN tickets yet."
+ },
+ {
+  "id": "b03",
+  "t": "0:15",
+  "text": "Maya runs this desk. Forty-four tickets wait for her to check, most of them worked by Kestrel."
+ },
+ {
+  "id": "b04",
+  "t": "0:24",
+  "text": "Earned Autonomy lets an agent earn the right to close, one kind of ticket at a time. Maya approves three of Kestrel's VPN tickets."
+ },
+ {
+  "id": "b05",
+  "t": "0:37",
+  "text": "The app suggests trust, but it can't give it. Maya is authorized to let Kestrel close VPN tickets, so she does, for VPN only."
+ },
+ {
+  "id": "b06",
+  "t": "0:48",
+  "text": "Kestrel works its queue again. Each close still runs through Jira's own workflow, one ticket at a time. Forty-one waiting becomes nine."
+ },
+ {
+  "id": "b07",
+  "t": "1:00",
+  "text": "Nine stay with Maya: six spot checks, and three Hardware tickets, which still need review."
+ },
+ {
+  "id": "b08",
+  "t": "1:08",
+  "text": "Leo's ticket was one of the thirty-two Kestrel closed. But Leo is still locked out. He reopens it."
+ },
+ {
+  "id": "b09",
+  "t": "1:18",
+  "text": "Once Jira processes the reopen, Kestrel loses VPN. The queue goes back up to ten, and the chart shows why."
+ },
+ {
+  "id": "b10",
+  "t": "1:29",
+  "text": "Kestrel's next VPN close is refused, and the refusal names Leo's ticket."
+ },
+ {
+  "id": "b11",
+  "t": "1:38",
+  "text": "Maya fixes it herself. Kestrel will have to earn VPN again, from people, the same way it did the first time."
+ }
+]

@@ -1,0 +1,4 @@
+You are an independent reviewer (different model family from the authors). Read-only: do not edit any file.
+Repository: current directory. Confirmation review of one commit, a299b02 (diff 7b472c7..a299b02), against docs/briefs/LIVEFIX_R3.md, which states a decision for each finding in docs/reviews/CODEX_LIVEFIX_R3.md. Items 6 (chunked rebuild) and 7 (old partial history) were declined with reasons: do not reopen them unless the reason is factually wrong.
+Per item 1 to 6 and 8 to 14: CLOSED or NOT CLOSED with file:line. Then only new defects introduced by this commit that give an agent or person authority they should not have, delete or lose data, leave Load or Reset stuck with no way out, or show a false statement. Say how likely each is on a real Jira site with one to three admins. Run the tests if you can.
+Each finding: BLOCKER, MAJOR or MINOR, file:line, concrete sequence, smallest fix. End with SHIP or FIX FIRST (blocker count). Under 400 words.

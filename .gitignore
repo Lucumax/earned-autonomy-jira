@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+docs/reviews/*.log
+.vitest/
+docs/gap_hunt/*.log
+
+docs/submission/video/out/

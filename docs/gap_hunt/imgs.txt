@@ -1,0 +1,1 @@
+-i docs/shots/roster_step1_1440_light.png -i docs/shots/roster_step4_1440_light.png -i docs/shots/roster_step5_1440_dark.png -i docs/shots/roster_stepj4_1440_light.png -i docs/shots/roster_step4_390_light.png -i docs/shots/panel_help-41_step5_1440_dark.png -i docs/shots/panel_help-41_step4_1440_light.png -i docs/shots/panel_help-43_step6_1440_light.png
