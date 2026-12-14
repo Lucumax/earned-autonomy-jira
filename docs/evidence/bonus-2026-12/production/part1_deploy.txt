@@ -1,0 +1,14 @@
+PROD1 part 1 (machine clock, local time -05:00)
+09:34:29 git status clean; HEAD 10e15b0e34751308b9e69d68eaa916bb6ef55815; HEAD^{tree} 6d1bea2076fda439ec35d06a37a99b4558dadfe5; forge --version 14.2.0
+09:34:40 npm run build (static/agents-ui): ok. vitest: 56 files passed, 836 tests passed. tsc --noEmit: exit 0.
+forge lint: 0 errors, 1 warning (app.rovo required before 5 Jan 2027, MANIFEST_INVALID_RULE). CLI printed an advisory "update 14.2.0 to 16.1.0"; not acted on.
+09:35:33 forge deploy -e production --non-interactive
+  Deploying Earned Autonomy to production...
+  i Packaging app files / Uploading app / Validating manifest / Deploying to environment
+  Deployed Earned Autonomy to the production environment.
+  "The version of your app [2.2.0] that was just deployed to [production]"
+09:36:28 done. No upgrade, scope or consent prompt.
+forge install list (after):
+  production | Site | one-atlas-ezxx.atlassian.net: Jira | Version 2 | Up-to-date
+  development | Site | walter-dev.atlassian.net: Jira | Version 2 | Up-to-date
+git status after deploy: clean; HEAD unchanged.

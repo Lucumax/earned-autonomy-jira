@@ -12,6 +12,8 @@ import { handleIssueEvent } from './forge/triggers';
 import { runReconcile } from './forge/reconcile';
 import { getPanel, getRoster, panelAction, type ResolverContext } from './forge/resolvers';
 import { adminAction, adminView, type AdminRequest } from './forge/admin';
+import { forgeBrowse, forgeReadKv } from './forge/readonly';
+import { runWhoCanClose, runWhyRefused } from './forge/tools';
 
 const deps = () => ({ store: new Store(forgeKv()), jira: forgeJira(), now: () => Date.now() });
 
@@ -34,6 +36,12 @@ export const reconcile = async (): Promise<void> => {
   const r = await runReconcile(deps());
   console.log(`[earned-autonomy] reconcile checked ${r.issuesChecked}, wrote ${r.appended}, complete ${r.complete}${r.failed.length ? `, unreadable ${r.failed.join(' ')}` : ''}`);
 };
+
+// The two read-only tools (amendment A4). Separate handlers, no shared dispatch. Each takes the action payload and the
+// second Forge argument, reads without writing, and returns text. They never call the validator or any decision code.
+const toolDeps = () => ({ kv: forgeReadKv(), browse: forgeBrowse(), now: () => Date.now() });
+export const whoCanClose = (payload: unknown, context?: unknown): Promise<string> => runWhoCanClose(toolDeps(), payload, context);
+export const whyRefused = (payload: unknown, context?: unknown): Promise<string> => runWhyRefused(toolDeps(), payload, context);
 
 const resolver = new Resolver();
 type Req = { payload: unknown; context: ResolverContext };

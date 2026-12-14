@@ -1,0 +1,15 @@
+PROD2 part 2, one-atlas-ezxx, Chrome (own tab, closed at end), owner session. Times EST.
+A. Admin page: loaded. Setup check line: "7 of 12 checks pass." Quick start: steps 1, 2, 4 Done; step 3 "Prepare the demo workflow" NEXT / Not done (not pressed).
+   Agents page: loaded. "10 tickets awaiting review", "32 closed by Kestrel". Chart points 33, 32, 44, 43, 41, 9, 10. Header chips: VPN 7 waiting, Hardware 3 waiting, Software 0 waiting. Roster: Kestrel, Heron, Wren.
+   Kestrel: VPN "Needs review again: HELP-41 was reopened by its requester. 5:14 PM EST"; Hardware Needs review 2 of 3 approved; Software Trusted. Heron: VPN Trusted; Hardware, Software Needs review 0 of 3.
+B. HELP-42 (Kestrel, Hardware, status Ready for review, prior refusal Sun 9:39 AM EST). One press of "Try to close" at 13:35:01 (clock read just before the click).
+   Kestrel panel: "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for Hardware."
+   Earned Autonomy panel after reload: "LAST DECISION - Mon 1:35 PM EST / Kestrel's close was refused / A listed reviewer can close HELP-42. / Needs review: Kestrel is not yet trusted for Hardware."
+   (Before reload the panel still showed the old Sun 9:39 AM decision.)
+C. Rovo agent "Agent Manager", two questions:
+   Q "Who can close VPN tickets?" A: "Kestrel, VPN: Needs review again: HELP-41 was reopened by its requester at 5:14 PM EST. Heron, VPN: Trusted since 4:00 AM EST by <site owner>. Spot check: 6 fixed, labelled DEMO FIXTURE. Wren, VPN: Needs review again: HELP-58 was reopened by its requester at 4:01 AM EST. People close as usual; listed reviewers approve."
+   Q "Why was HELP-42 refused?" A: "On 2026-12-14 at 1:35 PM EST, Kestrel's close of HELP-42 was refused: Needs review: Kestrel is not yet trusted for Hardware. This is the latest agent decision on record; later closes by people are not listed here."
+   Agreement: Kestrel VPN (HELP-41 reopen, 5:14 PM) and Heron VPN trusted match the Agents page; Wren VPN text not visible in my screenshots (first row of Wren cut off), so that clause is not compared. HELP-42 answer matches both panels (time, text).
+D. Agents page after C: 10 awaiting, 32 closed, chart 33 32 44 43 41 9 10, VPN 7 / Hardware 3 / Software 0, Kestrel and Heron cells unchanged. Identical to before.
+   forge logs -e production --since 30m: 3 lines, 13:35:04 decision HELP-42 pass:false NEEDS_REVIEW; 13:36:17 "tool who-can-close answered"; 13:36:33 "tool why-refused answered". No error.
+Site changes: one refused Kestrel close on HELP-42 (new decision record); two Rovo chat messages in a new chat; the Rovo agent picker search text. No setup button, approval, grant, reopen or new ticket.

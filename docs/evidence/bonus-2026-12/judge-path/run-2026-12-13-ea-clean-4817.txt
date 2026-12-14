@@ -1,0 +1,98 @@
+J1 judge path, run on https://ea-clean-4817.atlassian.net, Sun 2026-12-13, second account, Chrome only.
+Text captured from the pages by the worker (get_page_text or typed from screenshots). Account ids are redacted. Clock = machine local, EST.
+Production at the time: Earned Autonomy 2.2.0 (from the coordinator), Kestrel 2.1.0.
+
+== Install (09:48 to 09:52) ==
+Each install page: "Get app" -> dialog "Install '<app>' by Lucumax" with a site dropdown ("This only lists sites that you are an admin of."), "This app will be added to: Jira", yellow warning "Only install apps from developers you trust" -> Install -> "Installing..." (about 40 s) -> "Installation successful".
+No separate consent screen. The site redirected to "Let's start by creating your first space" only for the site root; the app admin page opened without creating a space.
+developer.atlassian.com first showed the OWNER session (site dropdown listed only the owner's sites). Cancelled (nothing installed). Switched with id.atlassian.com/login/select-account, then the dropdown listed only ea-clean-4817.
+
+== Step 2: admin page path ==
+Gear > Jira admin settings > "Marketplace apps" > left nav "Apps" > "Earned Autonomy".
+Page: "Earned Autonomy: setup". "Quick start. Four steps from an empty site to the demo. The highlighted one is next."
+https://ea-clean-4817.atlassian.net/jira/settings/apps/<app id>/<environment id>  (the /jira/settings/apps URL alone is a 404)
+
+== Step 3 ==
+Load demo data -> "Found Kestrel scripted actor (<id redacted>). Add it to the roster?" (the button sits below the fold; scroll)
+"Add it to the roster" -> "Done: Kestrel is on the roster at Needs review, as a scripted actor. Press Load demo data again."
+
+== Step 4 (about 20 s) ==
+Load demo data again -> Employee Help (HELP) created; step 4 (Maya) reads DONE by itself.
+"Not done: The request types are not all there. Add these request types in Project settings, Request types, then press Load again: VPN, Hardware, Software. (Atlassian's create call for request types is experimental and leaves them off the portal, so this step stays by hand.)"
+Quick start step 1 text: "Project made. Tickets wait for step 2". Setup check: "6 of 12 checks pass"; "Yes: 3 agent(s) on the roster." (Kestrel plus two seeded SAMPLE agents, Heron and Wren, see the roster list on the admin page).
+
+== Step 6 (09:56 to 09:59) ==
+https://ea-clean-4817.atlassian.net/jira/servicedesk/projects/HELP/settings/request-types  (Space settings > Request management > Request types)
+Existing: Ask a question, Submit a request or incident, Emailed request.
+Create request type > "Create blank" > Name; Portal group (required; options "General", "Hide from portal"; chose General); Work type defaulted to "Submit a request or incident" > "Add to space". Each showed "Request type created". About 1 minute each. VPN, Hardware, Software = ids 4, 5, 6.
+
+== Step 7 (pressed 09:59, done about 10:02) ==
+Loader showed "Working: 8 of 60 SAMPLE requests are in so far" (then 20, 36, 53), "All SAMPLE requests are in. 7 of 15 history requests are closed so far.", then "Done: Demo data loaded: 60 SAMPLE requests." No re-press needed. HELP-1 reporter "Lin (SAMPLE)". HELP-41 "Walter [site owner] raised this request via API" (the account that pressed the button).
+Quick start step 2 label stayed stale until a page reload.
+
+== Step 8 ==
+Workflow "HELP: Default ESM workflow for Jira Service Management" (the one "Submit a request or incident" uses): statuses To Do, In Progress, Pending, Done; moves Start, Approved, In review, Resolved (In Progress to Done and Pending to Done), Reopened (Done to In Progress).
+Transition side panel: "Customer transitions: Rules won't work when customer transitions are enabled." with a switch "Customers can make this transition". OFF by default on the existing moves and on the ones I added.
+Done is reopenable from the status menu: "Reopened -> In Progress" plus "View workflow".
+
+== Step 9: guided Prepare, preview ==
+"Ready to change the workflow "HELP: Default ESM workflow for Jira Service Management" of HELP. Jira's check found no errors. Nothing has been changed yet. The preview is good for 10 minutes."
+- create status "Ready for review" (category In Progress)
+- add move "Ask for review": In Progress to Ready for review
+- add move "Back to work": Ready for review to In Progress
+- let existing move "Resolved" (In Progress to Done) also start from Ready for review
+- put the close gate on "Resolved": Pending to Done
+- put the close gate on "Resolved": In Progress, Ready for review to Done
+"Not live-tested: this site has no status "Ready for review", so this change creates it. Jira's check passed, but this branch has not run on a real site."
+
+== Step 9: guided Apply FAILED (twice, within the 10-minute window) ==
+"Apply these changes" -> amber box:
+"Not done
+The workflow changed. Preview again. To do it by hand: Project settings, Workflows (or the workflow editor). Add a status "Ready for review" (category In Progress) and moves "Ask for review" (In Progress to Ready for review), "Close" (Ready for review to Done, with the same screen and rules as the move that closes from In Progress) and "Back to work" (Ready for review to In Progress). Then on every move into Done add the validator "Earned Autonomy close gate" (Validators tab of the move)."
+A fresh preview after the failure listed the identical changes; nothing had been changed.
+Symptom: the apply path calls a preview issued seconds earlier "changed". Possible app bug (I). Not worked around silently.
+
+== Step 9: by-hand fallback (about 10:03 to 10:06) ==
+Workflow editor: /jira/settings/issues/workflows/<workflow id>. Added status "Ready for review" (In progress category); transitions "Ask for review" (In Progress to RfR), "Back to work" (RfR to In Progress), "Close" (RfR to Done; its Resolution field showed red and empty, no screen added by me). Add Rule > Validate details > "Earned Autonomy close gate" ("Decides who may move a ticket into Done. People are never blocked; an AI agent closes only what it has earned." "This rule requires no configuration.") on Close and on both "Resolved" moves, one move at a time (the transition selector is single-select). Update workflow -> toast "Workflow updated. It may take some time to update the work item affected by your recent changes."
+Afterwards, Prepare the demo workflow -> "Done: The workflow "HELP: Default ESM workflow for Jira Service Management" is already prepared: nothing to change." Quick start steps 1 to 4 all DONE.
+
+== Step 12 (10:06 to 10:09) ==
+HELP-41 "SAMPLE: VPN request 41": the panel "Kestrel (SCRIPTED ACTOR)" is in the ticket body below "Similar requests"; buttons Start work, Try to close, Retry my queue; "Show admin diagnostics"; "Sample tickets · Scripted agent".
+Start work -> "Kestrel is working: 14 done so far." ... "37 done so far." -> "Kestrel started work on 45 ticket(s)." (about 2.5 min)
+Try to close (10:09) -> amber "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for VPN."   FIRST REFUSAL.
+
+== Step 13 (10:10 to 10:14) ==
+On HELP-1/2/3 the Earned Autonomy panel is behind the app button "Earned Autonomy" in the toolbar under the title; click it, "Loading" about 8 s, then: "Needs review / Kestrel · VPN / Ready for review. A listed reviewer closes it." with Approve, Approve with changes, Send back.
+Approve -> status Done; panel "Future VPN tickets require review", "Closed by Walter [site owner] after review." Worker Kestrel, Version Model A v3, Ticket type VPN, SCRIPTED ACTOR. (The text "Approved and closed. It counts once it holds up." was not seen; it may have flashed.)
+Agents page (HELP sidebar "Agents"; app page URL /jira/servicedesk/projects/HELP/apps/<app id>/<environment id>; get_page_text returns nothing there, read from screenshots):
+"SAMPLE TICKETS · SCRIPTED AGENT; 41 tickets awaiting review; 43 -> 41 · after 2 approvals; 0 closed by Kestrel. Includes any ticket reopened since."
+"3 approvals required in this demo". "Counts toward trust: approved by a person, not reopened".
+"Kestrel can now be allowed to close VPN tickets. 3 of 3 approved by a person and not reopened. Trusted starts only when you allow it. 3 reviews is a small sample, so spot checks continue." [Let Kestrel close VPN tickets]
+Matrix: VPN "38 waiting for you", Hardware "3 waiting for you", Software "0 waiting for you". Kestrel Model A v3 SCRIPTED ACTOR: VPN "Needs review, 3 of 3 approved, Ready for you to allow"; Hardware "Needs review, 2 of 3 approved" (SAMPLE); Software "Trusted, Spot check about 1 in 5. Granted by Walter [site owner]." (SAMPLE, seeded).
+Grant -> "Working..." (about 10 s) -> "Granted. The record keeps who granted it and the reviews that earned it." VPN cell "Trusted. Spot check about 1 in 5. Granted by Walter [site owner]."
+Retry my queue (HELP-41 panel, about 2 min): "Kestrel is working: 11 done so far." -> amber "Kestrel closed 32 and was refused on 9." HELP-35 to HELP-40 "Spot check: a reviewer checks this one."; HELP-42, HELP-44, HELP-45 "Needs review: Kestrel is not yet trusted for Hardware."
+
+== Step 14 (10:14) ==
+HELP-41 status menu from Done: "Reopened -> In Progress", "View workflow". Chose Reopened at 10:14. HELP-43 Kestrel panel Try to close about 30 s later:
+"Kestrel can't close this ticket. Needs review again: HELP-41 was reopened by its requester at 10:14 AM EST."  (no need for "Run the check now")
+Agents page: "10 tickets awaiting review; 9 -> 10 · after HELP-41's requester reopens; 32 closed by Kestrel. Includes any ticket reopened since."
+Kestrel VPN cell: "Needs review" with amber note "Needs review again: HELP-41 was reopened by its requester. 10:14 AM EST".
+"Tickets awaiting review (10). Oldest first. Spot checks are marked." Rows: "HELP-35 to HELP-41 (7) | VPN | Needs review | 6 min | Needs review again: HELP-41 was reopened by its requester at 10:14 AM EST." and "HELP-42, HELP-44, HELP-45 (3) | Hardware | Needs review | 6 min | Needs review: Kestrel is not yet trusted for Hardware."
+Legend: SCRIPTED ACTOR acts by script; SAMPLE seeded rows and counts; SIMULATED 3 approvals required in this demo; DEMO FIXTURE fixed spot checks.
+
+== Spot check label, part 3 ==
+Ticket panel, HELP-35 (a spot check): "Kestrel's VPN tickets need review again. HELP-41 reopened by requester, 10:14 AM EST"; then "LAST DECISION · Sun 10:13 AM EST / Kestrel's close was refused / A listed reviewer can close HELP-35. / Spot check: a reviewer checks this one. / Jira's dialog reads "Can't move HELP-35 to Done". The panel repeats the refusal, because a refusal from another app may never reach Jira's dialog."
+Agents page after the reopen: the word "Spot check" does not appear; the spot-check tickets sit inside the 7-ticket "Needs review" row (HELP-35 to HELP-41) with the reopen reason. The page's own caption says "Spot checks are marked."
+
+== Admin page after the run (setup check) ==
+"6 of 12 checks pass." "Next: Automation rule actors are not listed yet."
+Missing: automation rule actors; "15 close(s) got past a refusal or have no validator decision: the validator is not on that path."; storage self-test not run; native Jira transition, REST transition as the actor, bulk transition: not started.
+Agents and declared versions: Kestrel (SCRIPTED ACTOR) Model A v3; Heron Model B 2.1; Wren Model C 1.0.
+Reviewers by ticket type: VPN, Hardware, Software: the second account. May grant trust: the second account.
+Sample requester: "Sample requests that are not Leo's are raised by Lin (SAMPLE)."
+Time zone: "Times in refusal messages are shown in America/New_York, taken from your Jira profile when you open this page."
+Preset section text: "Demo ladder (SIMULATED)", buttons "Switch to Standard (deletes Demo data)" and "Switch to Demo ladder" (which preset is current was not read from the page text).
+
+== Rovo ==
+No Rovo entry in the app switcher (Home, Jira Service Management, Assets, Customer Service Management, Trello, Teams, Administration; recommended: Jira, Confluence, Loom). No Rovo icon in the top bar.
+https://home.atlassian.com/chat redirected to https://www.atlassian.com/software/rovo (marketing page: "Meet Rovo: AI that knows your business", buttons "Get Rovo" and "Try Rovo", banner "Usage-based billing started December 3, 2026. Review your included allowance, current usage, and forecast in Atlassian Administration."). I pressed nothing there. Agent Manager questions were not asked.

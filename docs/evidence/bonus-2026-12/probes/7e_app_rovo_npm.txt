@@ -1,0 +1,9 @@
+app.rovo in @forge/manifest, npm pack + read of out/schema/manifest-schema.json only (nothing installed or executed), 2026-12-11.
+Check: definitions.AppSchema.properties keys.
+Result (V): in every version checked the keys are exactly
+  description, id, runtime, compatibility, access, licensing, features, connect, storage, package
+(AppSchema additionalProperties false) - NO "rovo".
+Versions checked: 13.7.0 (the one in CLI 14.2.0), 13.8.0, 13.9.0, 13.9.1, 13.10.0 (npm latest), 13.11.0-next.1 to next.4 (npm next, newest, published 2026-12-10), experimentals 13.9.2-next.0-experimental-e080d98, 13.10.0-next.3-experimental-85e55b1 and -f9cb552.
+So: no published @forge/manifest version allows app.rovo yet; first allowing version = none found (as of 2026-12-11). Modules rovo:agent, rovo:mcp, rovo:skill, rovo:agentConnector are in the schema.
+CLI to manifest map (npm view): 14.2.0->13.7.0, 15.0.0->13.8.0, 15.1.0->13.9.0, 16.0.0->13.9.1, 16.1.0 (latest)->13.10.0, 16.1.0-next.39->13.10.0-next.5.
+Not checked: other -next builds between 13.9.2 and 13.10.0, and the docs page that says app.rovo is required from 5 Jan 2027 (taken from the CLI lint warning in 7c_deploy.txt).

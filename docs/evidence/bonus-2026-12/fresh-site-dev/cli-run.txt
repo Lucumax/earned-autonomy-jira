@@ -1,0 +1,14 @@
+﻿L3 command-line evidence, machine clock 2026-12-13 (-05:00). Tree C:\Walter\AI Agents\.worktrees\eaj-bonus, read-only.
+
+11:24:40  HEAD 743a7bd8c597231fdd25f70db70f4c743bf14469, tree e283b2d12b544e5dc6de1c5666cdb111876f6590, git status empty, forge --version 14.2.0.
+11:24:49  static/agents-ui: npm run build -> "built in 757ms", exit 0.
+11:24:56  npx vitest run -> "Test Files  57 passed (57)", "Tests  842 passed (842)".
+11:25:11  npx tsc --noEmit -> exit 0, no output.
+11:25:17  forge lint -> "1 issue (0 errors, 1 warning, 0 approvals)": warning only, "The "app.rovo" field is now required when using rovo:skill or rovo:mcp modules. Update your manifest before 5 Jan 2027" (MANIFEST_INVALID_RULE).
+11:27:05  forge deploy -e development --non-interactive (Earned Autonomy) -> "Deployed Earned Autonomy to the development environment." "The version of your app [2.30.0] that was just deployed to [development]". Exit 0.
+11:27:16  forge site provision (run once) ->
+  "You already have a demo site. Here are its details:"
+  Site name: one-atlas-ezxx | Status: active | Expires: 2027-03-10
+  No new site was created. No prompt, password, token or link was printed.
+  one-atlas-ezxx is on the brief's "not approved" list, so the run stopped here.
+Not run: forge install (either app), forge install list, all of Part 2 (Chrome), Kestrel deploy or install. No second provision. No browser tab opened.

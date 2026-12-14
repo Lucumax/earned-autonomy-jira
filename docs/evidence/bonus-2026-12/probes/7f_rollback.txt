@@ -1,0 +1,37 @@
+# 7f: rollback rehearsal, development only. Tree: 474ac65 (production-2.1.0), worktree eaj-restore (detached)
+## before (probe tree live in development: version 2.24.0)
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+## deploy
+
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Earned Autonomy to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Earned Autonomy to the development environment.
+
+ℹ The version of your app [2.25.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+
+Run forge storage entities indexes list -e development to check the status of the indexes.
+## after
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤

@@ -1,0 +1,19 @@
+# Draft 5 narration, one line per shot (ElevenLabs). Context first, then the live run.
+Help desks are starting to let AI agents close tickets on their own. That's fast. But when an agent gets it wrong, the customer is the first to find out.
+Meet Leo. It's his first day, and he can't get onto the VPN. Maya runs the help desk. Kestrel is the AI agent on her team. In this demo, Kestrel is a simple script, so every step can be repeated.
+Earned Autonomy gives Maya one rule. A new agent starts with every close reviewed by a person. It earns the right to close one ticket type at a time, from closes a person approved and nobody reopened. And when a requester reopens one of its closes, that ticket type goes back to review.
+No AI makes these decisions. Fixed rules do, inside the Jira workflow.
+Here is Leo's ticket in Jira Service Management. Kestrel tries to close it, and Jira refuses. Kestrel hasn't earned VPN yet.
+So Kestrel's work waits for Maya. Forty-four tickets are awaiting review.
+The Agents page shows where Kestrel stands for each ticket type. For VPN: zero of three approvals.
+Maya checks Kestrel's work on three sample VPN tickets, and approves them. An approval only counts when it comes from a listed reviewer's own Jira account.
+Forty-one tickets left.
+Now the app proposes trust for VPN. It doesn't grant it. Maya does, and only for VPN.
+Kestrel retries its queue. Thirty-two closes go through. Nine stay with Maya: six spot checks, fixed for this demo, and three Hardware tickets Kestrel hasn't earned.
+From forty-four down to nine. Maya now reviews what is still uncertain, not everything.
+Leo's ticket was one of the thirty-two.
+But Leo is still locked out. So he reopens it.
+Once Jira processes the reopen, Kestrel loses VPN. Its next VPN close is refused, and the refusal names Leo's ticket, so Maya knows exactly why.
+Ten tickets awaiting review. Kestrel is back on review for VPN.
+Leo's ticket is open again, and another reviewer has to close it after the fix.
+Earned Autonomy. AI agents earn trust from people, one ticket type at a time, and lose it when a customer says the work wasn't done.

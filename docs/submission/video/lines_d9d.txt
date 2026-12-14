@@ -1,0 +1,23 @@
+# Draft 9c narration (same lines as 9b; only pictures and one chip changed) (line 19 re-voiced after Codex review) = draft 8 + bonus segment (lines 16 to 19: Agent Manager in Rovo chat on the production install, then line 19, MCP on the same production install). Old lines 16 to 18 are now 20 to 22, unchanged. Plan: BONUS_SEGMENT_PLAN.md. Variant without MCP: delete line 19 and shot s19; no other file changes name.
+Which tickets should an AI agent close on its own? Meet Maya, the IT support lead in our Jira Service Management demo. It's her call.
+Checking every close takes time. Checking none leaves requesters stuck with bad closes. That's why we built Earned Autonomy: an agent earns permission to close, one ticket type at a time.
+In our demo, the agent is Kestrel, a simple script. And Leo, a new hire, needs VPN access.
+Kestrel tries to close Leo's VPN request. Jira blocks the close: Kestrel hasn't earned permission to close VPN requests. In this workflow, Forge checks rostered agents when they move a ticket to Done.
+Forty-four tickets await review.
+To earn VPN, Kestrel needs three closes that a person approved and nobody reopened.
+Maya approves three sample VPN requests.
+Forty-one left.
+The app proposes trust. Maya grants it, for VPN only. No AI decides any of this. Fixed rules do.
+Kestrel retries its queue. Thirty-two closes go through. Nine still need review: six spot checks, fixed for this demo, and three Hardware tickets.
+Forty-four down to nine.
+Kestrel closed Leo's request in that batch. In our story, Leo still can't connect, so he reopens it.
+Once Jira processes the reopen, Kestrel's next VPN close is refused, and the refusal names Leo's request.
+Ten awaiting review. Kestrel is back on review for VPN.
+Leo's request is open again, and a different reviewer has to close it after the fix.
+Maya can also just ask. In Rovo chat, our read-only Agent Manager lists each agent's VPN status: Kestrel, and the sample agents Heron and Wren. The Agents page shows the same.
+Next she asks why HELP-42, a Hardware ticket, was refused. It answers in the gate's own words, with the date and time.
+Agent Manager has two tools, and both only read. Asked to approve Kestrel, it declines. Granting stays with people.
+MCP clients can read the same record. Access starts off. We turned it on, called both tools on our production install with a standard test client, then turned it off.
+We built two Forge apps, and ran the demo again on a fresh Jira site with the production build. In simulation, we counted serious wrong closes more heavily. At the same review budget, our rules scored slightly better than random checks. Reviewing every close still caught more.
+For the company: Maya can switch on an AI agent and stay in control. She reviews less only where the agent has proven itself, and every close has a reason. For employees: when they reopen a ticket, it counts. We think these controls belong in Jira's own workflow, for any agent with its own Jira account.
+Maya gave Kestrel permission to close VPN requests. Leo reopened his, and Jira put Kestrel's VPN closes back on review. Agents shouldn't get trust by default. With Earned Autonomy, they earn it, one ticket type at a time.

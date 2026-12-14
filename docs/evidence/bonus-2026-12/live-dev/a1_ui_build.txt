@@ -1,0 +1,8 @@
+build/assets/wren-384-CV3sGgsn.webp       20.22 kB
+build/assets/kestrel-384-Drezo9vC.webp    22.38 kB
+build/assets/index-DUiPCc6N.css           28.68 kB │ gzip:  6.38 kB
+build/assets/iframe-resizer-D0u_6Vmv.js   29.17 kB │ gzip: 10.26 kB
+build/assets/out-PY3TXlh6.js              61.17 kB │ gzip: 17.95 kB
+build/assets/index-Dv8FYcwe.js           251.60 kB │ gzip: 79.86 kB
+
+✓ built in 177ms

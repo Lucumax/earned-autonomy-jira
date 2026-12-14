@@ -212,7 +212,12 @@ export function lossMarks(state: State): LossMark[] {
 function buildSeries(ctx: BuildContext): SeriesPoint[] {
   const { snapshot, state } = ctx;
   // The chart follows one cell (the first scripted agent, the first ticket type: what the store records); only its own losses label it.
-  const marks = focusLosses(lossMarks(state), ctx.scriptedActors[0] ?? state.roster[0]?.id, state.ticketTypes[0]?.id);
+  // T1-FIX4 (SPEC 5.7): on Standard, a loss on a ticket the bound agent never submitted gets the generic cause and no ticket, so no chart caption names it or its spot check.
+  // The Demo's fixed spot checks are public and keep their marks.
+  const hideUnsubmitted = state.preset.spotCheck.kind !== 'fixed';
+  const marks = focusLosses(lossMarks(state), ctx.scriptedActors[0] ?? state.roster[0]?.id, state.ticketTypes[0]?.id).map((m) =>
+    hideUnsubmitted && m.issue && !agentSubmittedIssue(state, m.agentId ?? '', m.issue) ? { ...m, cause: HIDDEN_LOSS_CAUSE, issue: null } : m,
+  );
   const pts = mergeRuns(snapshot.timeline.filter((p) => p.step !== 'load'), marks);
   const out: SeriesPoint[] = [];
   let prev = null as (typeof pts)[number] | null;
@@ -262,9 +267,44 @@ function whyWaits(ctx: BuildContext, ticketCell: CellState | undefined, t: { spo
   if (t.label === 'Spot check') return texts.SPOT_CHECK_TEXT;
   if (ticketCell?.lastLoss && ticketCell.status !== 'TRUSTED') {
     const l = ticketCell.lastLoss;
+    if (l.issue !== null && !agentSubmittedIssue(state, t.worker, l.issue)) return GENERIC_LOSS_REASON; // T1-FIX3
     return l.cause === 'NEW_VERSION' ? texts.newVersionText(agent, l.version) : texts.lostTrustText(l.issue, l.cause, l.at, ctx.timeZone);
   }
   return texts.notTrustedText(agent, typeName);
+}
+
+/**
+ * SPEC 5.7 / A13.2: the spot-check flag, its label and styling, and spot-specific history reach the browser only after the bound agent itself submitted.
+ * The state says so with `submitted` (false after a reopen or a send-back) and `sentToReview` (a handoff or type change also sets `submitted`, and the state
+ * cannot tell that from an agent submission afterwards). Where it cannot tell, hide.
+ */
+export const agentSubmitted = (t: { submitted: boolean; sentToReview: boolean }): boolean => t.submitted && !t.sentToReview;
+
+/** The one reason a loss gets while the ticket it names has no saved bound-agent decision (T1-FIX2, fix 1): no ticket key, no draw. Same text as the read-only tool. */
+export const GENERIC_LOSS_REASON = 'Needs review again: a reviewer sent work back.';
+/** A cause outside the engine's list: the roster tile's plain-words switch (format.ts plainLoss) falls to its default, so no cause names a spot check or a reopen. */
+const HIDDEN_LOSS_CAUSE = 'SENT_BACK' as LossView['cause'];
+
+/** A fixed-template line whose "Needs review again: ..." sentence names one of these tickets: the sentence becomes the generic one (the status words before it stay). */
+function withoutLossDetail(line: string, issues: readonly string[]): string {
+  const marker = line.indexOf('Needs review again:');
+  const up = line.toUpperCase();
+  return marker >= 0 && issues.some((i) => up.includes(i.toUpperCase())) ? `${line.slice(0, marker)}${GENERIC_LOSS_REASON}` : line;
+}
+
+/**
+ * T1-FIX3 (SPEC 5.7, A13.2): has the bound agent ITSELF submitted this ticket? True only for its own move to review (the state's `submitted`, not a handoff's),
+ * a close recorded under its own name (`closer`, not the person who closed what it was bound to), or a saved gate decision under its name. A person's close,
+ * approval, handoff, reopen or send-back never counts. Where the record cannot tell, false (hide). One predicate for the panel, the roster and the read-only tool.
+ */
+export function agentSubmittedIssue(state: State, agentId: string, issue: string, decisions: readonly { issue: string; closer: string | null }[] = []): boolean {
+  const t = state.tickets[issue];
+  if (t !== undefined && t.worker === agentId && agentSubmitted(t)) return true;
+  // The Demo's spot checks are a fixed, public list (rule kind 'fixed'), so there is no secret draw to protect there, and the state cannot show an earlier
+  // submission once a reopen has cleared it: a close recorded against the agent's binding still releases the Demo's text, as it did. Standard (a secret HMAC draw) needs the agent's own close.
+  const demoFixture = state.preset.spotCheck.kind === 'fixed';
+  if (state.evidence.some((e) => e.issue === issue && e.worker === agentId && (demoFixture || e.closer === agentId))) return true;
+  return decisions.some((d) => d.issue === issue && d.closer === agentId);
 }
 
 export function buildRosterPayload(ctx: BuildContext): RosterPayload {
@@ -276,6 +316,7 @@ export function buildRosterPayload(ctx: BuildContext): RosterPayload {
     kind: kindOf(ctx, a.id),
   }));
 
+  const hiddenLossIssues: string[] = [];
   const cells: RosterCellView[] = snapshot.roster.map((row) => {
     const cell = currentCell(state, row.agentId, row.ticketTypeId);
     const dep = state.currentDeployments[row.agentId] ?? '';
@@ -284,9 +325,15 @@ export function buildRosterPayload(ctx: BuildContext): RosterPayload {
       state.evidence.some((e) => e.source === 'SEED' && e.worker === row.agentId && e.ticketTypeId === row.ticketTypeId) ||
       cell?.grant?.source === 'SEED';
     void key;
+    const loss = cell ? lossText(state, row.agentName, cell, ctx.timeZone) : null;
+    // T1-FIX3: a loss naming a ticket the bound agent never submitted carries no ticket and no spot wording, here and in every snapshot line (the roster holds no
+    // logged decisions, so only a submission the state shows releases it). The status word stays true.
+    const lossHidden = loss !== null && loss.issue !== null && !agentSubmittedIssue(state, row.agentId, loss.issue);
+    if (lossHidden && loss.issue !== null) hiddenLossIssues.push(loss.issue);
     return {
       ...row,
-      loss: cell ? lossText(state, row.agentName, cell, ctx.timeZone) : null,
+      line: lossHidden && loss.issue !== null ? withoutLossDetail(row.line, [loss.issue]) : row.line,
+      loss: lossHidden && loss !== null ? { cause: HIDDEN_LOSS_CAUSE, issue: null, at: loss.at, detail: 'a reviewer sent work back', text: GENERIC_LOSS_REASON } : loss,
       grantedBy: cell?.grant ? nameOf(ctx, cell.grant.grantedBy) : null,
       grantedAt: cell?.grant ? cell.grant.at : null,
       sample,
@@ -296,19 +343,21 @@ export function buildRosterPayload(ctx: BuildContext): RosterPayload {
   const queue: QueueItem[] = needsYouQueue(state, snapshot.at).map((q) => {
     const t = state.tickets[q.issue]!;
     const cell = currentCell(state, q.worker, q.ticketTypeId);
+    const shown = agentSubmitted(t);
+    const label = shown ? q.label : 'Needs review';
     return {
       issue: q.issue,
       ticketTypeId: q.ticketTypeId,
       typeName: state.ticketTypes.find((x) => x.id === q.ticketTypeId)?.name ?? q.ticketTypeId,
       worker: q.worker,
       workerName: nameOf(ctx, q.worker),
-      label: q.label,
-      spotCheck: q.spotCheck,
-      spotCheckLabel: q.spotCheckLabel,
+      label,
+      spotCheck: shown && q.spotCheck,
+      spotCheckLabel: shown ? q.spotCheckLabel : null,
       stage: t.stage,
       waitingSince: q.waitingSince,
       waitMs: q.waitMs,
-      reason: whyWaits(ctx, cell, q),
+      reason: whyWaits(ctx, cell, { ...q, label }),
     };
   });
 
@@ -329,6 +378,8 @@ export function buildRosterPayload(ctx: BuildContext): RosterPayload {
     });
   }
 
+  const shownLines = snapshot.lines.map((l) => withoutLossDetail(l, hiddenLossIssues));
+
   return {
     schema: SCHEMA,
     source: ctx.source,
@@ -343,8 +394,8 @@ export function buildRosterPayload(ctx: BuildContext): RosterPayload {
     cells,
     queue,
     proposals,
-    lines: snapshot.lines,
-    snapshot,
+    lines: shownLines,
+    snapshot: { ...snapshot, roster: snapshot.roster.map((r, i) => ({ ...r, line: (cells[i] as RosterCellView).line })), kestrelVpn: { ...snapshot.kestrelVpn, line: withoutLossDetail(snapshot.kestrelVpn.line, hiddenLossIssues) }, lines: shownLines },
   };
 }
 
@@ -387,7 +438,7 @@ function lossCaption(l: { cause: string; issue: string | null }): string {
 }
 
 /** The cell's story, from engine signals, grants and evidence, across all deployments of the agent. */
-export function buildCellTimeline(ctx: BuildContext, agentId: string, typeId: string): CellTimelineView {
+export function buildCellTimeline(ctx: BuildContext, agentId: string, typeId: string, decided: (issue: string) => boolean = () => true): CellTimelineView {
   const { state } = ctx;
   const agent = nameOf(ctx, agentId);
   const typeName = state.ticketTypes.find((t) => t.id === typeId)?.name ?? typeId;
@@ -410,7 +461,7 @@ export function buildCellTimeline(ctx: BuildContext, agentId: string, typeId: st
       items.push({ at: e.at, rank: 2, node: { kind: 'close' } });
   for (const s of state.signals)
     if (s.kind === 'LOSS' && keys.has(s.cellKey) && s.cause !== 'NEW_VERSION')
-      items.push({ at: s.at, rank: 3, node: { kind: 'loss', at: s.at, issue: s.issue, caption: lossCaption(s) } });
+      items.push({ at: s.at, rank: 3, node: s.issue !== null && !decided(s.issue) ? { kind: 'loss', at: s.at, issue: null, caption: 'Trust lost' } : { kind: 'loss', at: s.at, issue: s.issue, caption: lossCaption(s) } });
   for (const d of deps) if (d.seq > 1) items.push({ at: d.declaredAt, rank: 4, node: { kind: 'declared', at: d.declaredAt, version: d.version } });
   items.sort((a, b) => a.at - b.at || a.rank - b.rank);
 
@@ -531,13 +582,21 @@ export function buildPanelPayload(ctx: BuildContext, issueKey: string, decisions
     }
   }
 
+  // T1-FIX2 fix 1, T1-FIX3: a loss that names a ticket shows its specific reason (a key, a spot check) only once the bound agent itself has submitted that ticket
+  // (agentSubmittedIssue: its own move to review, a close under its own name, or a logged gate decision under its name; the panel holds the logged decisions of the ticket it shows only).
+  const decided = (issue: string): boolean => agentSubmittedIssue(state, agentId, issue, decisions);
   const cellNow = cell;
   let loss: LossBanner | null = null;
+  const lossHidden = cellNow?.lastLoss?.issue != null && !decided(cellNow.lastLoss.issue);
   if (cellNow && cellNow.status !== 'TRUSTED' && cellNow.lastLoss && cellNow.reasons.some((r) => r.code !== 'NOT_YET_TRUSTED')) {
-    loss = { headline: `${agentName}'s ${typeName} tickets need review again.`, detail: lossDetail(cellNow.lastLoss, ctx.timeZone) };
+    loss = { headline: `${agentName}'s ${typeName} tickets need review again.`, detail: lossHidden ? GENERIC_LOSS_REASON : lossDetail(cellNow.lastLoss, ctx.timeZone) };
   }
+  const lossIssue = cellNow?.lastLoss?.issue ?? null;
+  const rosterLine = ctx.snapshot.roster.find((r) => r.agentId === agentId && r.ticketTypeId === typeId)?.line ?? null;
+  const cellLine = rosterLine !== null && lossHidden && lossIssue !== null ? withoutLossDetail(rosterLine, [lossIssue]) : rosterLine;
 
   const requester = nameOf(ctx, binding.requesterId);
+  const hideSpot = !agentSubmitted(ticket);
   const bindingView: BindingView = {
     workerId: agentId,
     workerName: agentName,
@@ -547,8 +606,10 @@ export function buildPanelPayload(ctx: BuildContext, issueKey: string, decisions
     typeName,
     requesterName: requester,
     cycle: binding.cycle,
-    spotCheck: ticket.spotCheck,
-    spotCheckLabel: ticket.spotCheckLabel,
+    // SPEC 5.7 / A13.2: the spot check shows only once the bound agent itself submits (agentSubmitted). Until then the choice is not sent at all,
+    // so no viewer's browser ever holds it: not after a person's close and reopen, a handoff, or a send-back.
+    spotCheck: hideSpot ? false : ticket.spotCheck,
+    spotCheckLabel: hideSpot ? null : ticket.spotCheckLabel,
   };
 
   // Reviewer buttons. The viewer's identity comes from the host (Forge context), never from input.
@@ -588,7 +649,7 @@ export function buildPanelPayload(ctx: BuildContext, issueKey: string, decisions
   };
 
   const mine: DecisionLogEntry[] = decisions
-    .filter((d) => d.issue === issueKey)
+    .filter((d) => d.issue === issueKey && (!hideSpot || (d.code !== 'SPOT_CHECK' && d.decisionRow !== 6)))
     .map((d) => ({ ...d, closerName: nameOf(ctx, d.closer), at: d.at ?? null, step: d.step ?? null }));
   const last = mine[mine.length - 1] ?? null;
   return {
@@ -608,8 +669,8 @@ export function buildPanelPayload(ctx: BuildContext, issueKey: string, decisions
     // A pass for a ticket that is open again is past. So is a refusal for a ticket that was closed after it: the close is the latest fact.
     decisionHistorical: last !== null && (last.pass ? ticket.stage !== 'CLOSED' : ticket.stage === 'CLOSED' && lastEvidence !== null && (last.at === null || lastEvidence.at > last.at)),
     decisionHistory: [...mine].reverse(),
-    cellLine: ctx.snapshot.roster.find((r) => r.agentId === agentId && r.ticketTypeId === typeId)?.line ?? null,
-    timeline: buildCellTimeline(ctx, agentId, typeId),
+    cellLine,
+    timeline: buildCellTimeline(ctx, agentId, typeId, decided),
     actions,
     fixFailed,
     countLabel: ctx.snapshot.countLabel,

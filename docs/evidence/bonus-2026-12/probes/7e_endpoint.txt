@@ -1,0 +1,8 @@
+7e, read-only checks, 2026-12-11 (no OAuth consent given, no admin switch flipped)
+GET  https://mcp.atlassian.com/forge/abf794ad-eeb1-450d-b899-b64399b2d1db -> 404 Not Found
+POST (JSON-RPC initialize, no token) same URL -> 401, body {"error":"invalid_token"},
+  Www-Authenticate: Bearer resource_metadata="https://mcp.atlassian.com/.well-known/oauth-protected-resource/forge/<appId>"
+resource metadata: authorization_servers ["https://auth.atlassian.com/<id>"], scopes_supported include read:jira-work, write:jira-work, offline_access
+authorization server metadata (mcp.atlassian.com): authorize /v1/authorize, token /v1/token, register /v1/register, PKCE S256
+Admin switch (V, screenshot 7e_admin_connected_app_top.jpg shows the page top): Connected apps > EA bonus probe > View app details > TOOLS > "Expose tools to MCP-compatible apps" = Disabled; button "Enable tools".
+Docs (rovo-mcp page): endpoint https://mcp.atlassian.com/forge/<appId>; tool calls run under the invoking user's permissions; Preview status.

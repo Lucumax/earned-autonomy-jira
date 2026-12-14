@@ -1,0 +1,51 @@
+## before
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ c9658d8e-f4e6-4e79-b6d1-727772b8a25e │ production  │ Site         │ one-atlas-ezxx.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/4bf62981-307e-448b-9b23-b7a4c0ab043c/monitoring/installations
+## install
+
+
+Installing your app onto an Atlassian site.
+Press Ctrl+C to cancel.
+
+Your app will be installed with the following scopes:
+- read:servicedesk-request
+- write:servicedesk-request
+- manage:servicedesk-customer
+- storage:app
+- read:jira-work
+- write:jira-work
+- read:jira-user
+- manage:jira-configuration
+
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Installing your app in Jira on to development...
+✔ Install in Jira complete!
+
+Your app in the development environment is now installed in Jira on one-atlas-ezxx.atlassian.net. You can install the app into other Atlassian apps by running the forge install command again.
+
+Check it out here: https://one-atlas-ezxx.atlassian.net/jira/settings/apps/4bf62981-307e-448b-9b23-b7a4c0ab043c/249531c4-3c8b-4e01-af3d-8cd1c064bc8d
+## after
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ 70bfdee5-30d7-4069-90f7-2abdda767a97 │ development │ Site         │ one-atlas-ezxx.atlassian.net: Jira │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ c9658d8e-f4e6-4e79-b6d1-727772b8a25e │ production  │ Site         │ one-atlas-ezxx.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/4bf62981-307e-448b-9b23-b7a4c0ab043c/monitoring/installations

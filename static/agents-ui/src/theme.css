@@ -433,6 +433,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .qhead { display: none; }
   .qrow { grid-template-columns: 1fr auto; padding: 14px 16px; }
   .qrow > .q-type { display: none; }
+  .qrow > .q-keys { grid-column: 1 / -1; line-height: 1.2; }
+  .q-link { display: inline-block; padding: 12px 2px; }
   .qrow > .q-why { grid-column: 1 / -1; }
   .qrow > .q-label { grid-column: 1 / 2; }
   .qrow > .q-wait { text-align: right; }
@@ -441,7 +443,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .hero { grid-template-columns: 1fr 1fr; padding: 4px; }
   .hero-big { font-size: 68px; }
   .hero-label { font-size: 15.5px; }
-  .hero-note { display: none; }
+  .hero-note { max-width: none; font-size: 13px; }
   .hero-num { padding: 14px 6px; }
   .panel { padding: 16px; }
   .pill { font-size: 14px; padding: 9px 14px; }

@@ -158,7 +158,7 @@ forge lint, governance app: <output>
 forge lint, Kestrel: <output>
 Scopes shown on the consent screen: <list>
 Probe 1: GO (core)  evidence: refusals and passes below; decision time from the gate's own log (start to log line, not Jira's full round trip): Trusted close n 32, median 381 ms, max 1022 ms; person n 4, max 737 ms. NOT RUN: handoff to a person, type change, unassign inside the closing transition.
-Probe 2: GO  evidence: the gate's closer ID, Kestrel's panel ID and the author in Jira's history are the same account (712020:ab11d802...).
+Probe 2: GO  evidence: the gate's closer ID, Kestrel's panel ID and the author in Jira's history are the same account (account ID not reproduced here).
 Probe 3: GO (one run)  evidence: HELP-41 reopened 04:14:36.841Z, event logged 04:14:37.706Z (0.9 s); author is the requester; shape has atlassianId, changelog.id, changelog.items[]. Done from Jira by the requester's account, NOT from the portal. Staff reopen NOT RUN.
 Probe 4: GO  evidence: setup check reads "validator ran" for native (HELP-61, pass, row 3), REST as the actor (HELP-62, refused, row 4), bulk (HELP-63, refused, row 4).
 Probe 5: GO with hand steps  evidence: app created HELP and 60 SAMPLE requests; request types, workflow status and the gate were added by hand; the requester needs the JSM Customer role.
@@ -170,3 +170,82 @@ Close matrix: 7 of 24 live (1, 3, 4, 5, 6, 7, 13); 17 not run
 Dec 10 (2.17.0): rows 9, 10, 11, 14, 21 added; 12 of 24 live, 12 not run
 A5: 1 of 10 runs, event delay only (0.9 s); click to refusal not timed
 ```
+
+## Bonus-round probes, Dec 2026
+
+Run 2026-12-11 (ET evening), CLI 14.2.0, development environments only, by a Sonnet 5.5 worker; its report is `docs/reports/P1_PROBES_REPORT.md`. V = seen in a log, screenshot or command output in `docs/evidence/bonus-2026-12/probes/`; I = inference. Nothing in production was touched. The Rovo-enabled site is one-atlas-ezxx; the plain site is walter-dev.
+
+| Row | Verdict | Evidence |
+|---|---|---|
+| 7a | **GO** (10 of 10) | `rovo_logs_raw.txt` (kept locally, not in the repository: they contain an account ID) |
+| 7b, Rovo surface | **FALLBACK** (identity verified; browse check only through `asUser()`; refusal for a non-browsing account NOT RUN) | `rovo_logs_raw.txt`, `rovo_logs_raw_v2.3.0.txt` (kept locally, not in the repository: they contain an account ID) |
+| 7b, MCP surface | **NOT RUN** (needs 7e) | none |
+| 7c | **Recorded**: no new scope, minor bump, no `--upgrade` | `7c_deploy.txt` |
+| 7d | **GO** (walter-dev has no Rovo; all four surfaces work) | `7d_*.jpg`, `7c_deploy.txt` |
+| 7e | **NOT RUN** (admin switch and OAuth consent are Walter's) | `7e_endpoint.txt`, `7e_admin_connected_app_top.jpg` |
+| 7f | **GO** | `7f_rollback.txt`, `7f_gate_refusal_after_rollback_2.25.0.jpg` |
+| 8 | **Docs only: Heron stays out (A7)** | `8_agent_connector_docs.txt` |
+
+### 7a (V)
+Probe app "EA bonus probe" (id abf794ad-eeb1-450d-b899-b64399b2d1db), one `rovo:agent`, one GET `action` `probe-echo`, one `rovo:mcp`, scope `read:jira-work` only. It deployed, appeared in the Rovo agent picker on one-atlas-ezxx without any enable step, and answered. Ten scripted questions in one chat (mixed phrasing, two with no issue key, one mixing an off-topic question): the action ran for all ten (ten `[probe]` log lines, one per question, keys HELP-59, 58, 57, 56, 55, PROBE-0, 54, 53, PROBE-0, 52). The prompt told the agent to call the action first, so this proves the agent obeys a call-first prompt, not that it would choose the tool unprompted. The trace is the Forge log; Rovo showed no tool trace of its own (I).
+
+### 7b (V unless marked)
+- Context in the action payload: `context` keys `accountId, agentId, cloudId, jira, moduleKey, userAccess`; other payload keys `issueKey` (input), `orgId`. `context.jira` keys: `issueId, issueKey, issueType, issueTypeId, projectId, projectKey, projectName, resourceType, url`. `userAccess` = `{enabled:false, hasAccess:true}`.
+- Second handler argument keys: `installContext, installation, principal, workspaceId`; it has no top-level `accountId`, but `principal.accountId` exists and equals the asker.
+- `context.accountId` equals the asker on every call (the site owner's account, the only account I could use).
+- Both `asUser()` and `asApp()` read of an existing issue returned 200; a missing key returned 404 on both. `asUser().requestJira('/rest/api/3/mypermissions?issueKey=...&permissions=BROWSE_PROJECTS')` returned `havePermission:true`.
+- `asApp()` POST `/rest/api/3/permissions/check` for the asker's account ID returned **403 "Only Jira administrators and Connect apps can perform this operation"**: a Forge app cannot use it. The caller-scoped browse check must be `asUser()` (read the issue or `mypermissions`).
+- Not proven: that `asUser()` is refused (404) for an account without Browse. Only one human account was available. Needs a second, non-browsing account.
+- No confirmation card: ten consecutive GET calls ran with no click in between (I from absence in screenshots).
+
+### 7c (V)
+Real app, development: manifest gained `rovo:agent`, `rovo:mcp`, `action`, one function. Scopes unchanged (nine lines in `permissions.scopes`, same as 2.1.0); the CLI printed no new-scope notice. Deploy gave version **2.24.0**; the install list stayed major 2, "Up-to-date", with no `--upgrade` demanded. The minor before the deploy is not shown by `forge deploy list` (major only) (I: 2.23.0). `forge lint`: one warning, `app.rovo` required from 5 Jan 2027. Adding `app.rovo` under CLI 14.2.0 fails lint ("app should NOT have additional property 'rovo'"), so the field cannot be added without upgrading the CLI (not approved here); deploys still pass until the cutoff.
+
+### 7d (V)
+walter-dev shows no "Ask Rovo" button on an issue (seen; no screenshot of it is kept in this tree), unlike one-atlas-ezxx (I: no Rovo). With 2.24.0 (both modules) installed there: Kestrel's close of HELP-168 was refused with "Needs review: Kestrel is not yet trusted for Hardware." (`7d_gate_refusal_2.24.0.jpg`); the ticket panel, the Agents page and the admin page loaded (`7d_ticket_panel.jpg`, `7d_agents_page.jpg`, `7d_admin_page.jpg`). Repeat on the real build (B9) is still required.
+
+### 7e (NOT RUN)
+V: `POST https://mcp.atlassian.com/forge/<appId>` answers 401 `invalid_token` with an OAuth protected-resource document (authorization server auth.atlassian.com, scopes include `read:jira-work`); the dynamic-registration, authorize and token endpoints are at `mcp.atlassian.com/v1/`. V: the switch is off: Atlassian Administration, one-atlas-ezxx org, Apps, Sites, one-atlas-ezxx, Connected apps, "EA bonus probe", View app details, TOOLS "Expose tools to MCP-compatible apps": Disabled, button "Enable tools". The page warns it "gives access to perform any action the app is capable of". Not clicked, no OAuth consent given.
+
+### 7f (V)
+Detached worktree at 474ac65 (tag production-2.1.0). `forge deploy -e development` from it: **2.25.0**, major 2, install "Up-to-date", no upgrade asked. Kestrel's close of HELP-167 was refused with the same text as before. Development now carries the 474ac65 tree. Restore recipe: from a checkout of 474ac65, build `static/agents-ui` (`npm install --ignore-scripts && npm run build`), `npm install --ignore-scripts`, `forge lint`, `forge deploy -e development --non-interactive`.
+
+### 8 (docs only)
+See `8_agent_connector_docs.txt`: no status label on its page; needs a remote A2A 1.0 JSON-RPC server (hosted by us); the acting account is not stated plainly; requires `read:jira-work`.
+
+## 7e and 7b over MCP (P2, 2026-12-11)
+
+Verdict 7e: **FALLBACK, provisional (the call itself NOT RUN)**. Verdict 7b over MCP: **NOT RUN**. Evidence: `7e_mcp_probe_notes.txt`, `7e_admin_switch_*.jpg`, `7e_admin_enable_dialog.jpg`, `7e_oauth_consent_NOT_APPROVED.jpg`, `7e_app_rovo_npm.txt` in `docs/evidence/bonus-2026-12/probes/`.
+
+- V: the admin switch is per app: "Expose tools to MCP-compatible apps" on "EA bonus probe" only, one-atlas-ezxx. Wording: "Enabling this gives access to perform any action the app is capable of, on behalf of users." A confirm dialog follows ("Enabling this will allow MCP-compatible apps to use this app's tools."). It is now **Enabled** (left on).
+- V: Inspector 2.19.0 (node warned EBADENGINE) reached `https://mcp.atlassian.com/forge/abf794ad-eeb1-450d-b899-b64399b2d1db`; OAuth discovery worked and the browser landed on `auth.atlassian.com/consent`. Consent text: "MCP Inspector is requesting access to EA bonus probe ... Site: one-atlas-ezxx ... Permissions: Read, Write, and Search".
+- Stopped before Accept: the brief allows read access to Jira work and the probe-echo action only; "Write" is on screen (I: generic wording; the app's manifest has only `read:jira-work`). So no `tools/list`, no `tools/call`, no MCP log. Principal, `payload.context`, `asUser()` over MCP: unknown.
+- V: walter-dev admin shows the same switch for Earned Autonomy (dev, 2.27.0), Disabled, although walter-dev has no Rovo. Not clicked.
+- V: no published `@forge/manifest` (13.7.0 to 13.11.0-next.4, plus experimentals) allows `app.rovo`; CLI 14.2.0 uses 13.7.0; latest CLI 16.1.0 uses 13.10.0. So no CLI release can add `app.rovo` yet.
+- Edge: the Inspector opens the system default browser (Edge) on start. All browser steps ran in Chrome; whether the Inspector left an Edge page open is unknown (I).
+- Walter: either click Accept himself on the consent (restart the Inspector with `MCP_AUTO_OPEN_ENABLED=false`, open `http://127.0.0.1:6274` in Chrome, Connect), or tell the coordinator that "Read, Write, and Search" is acceptable so a worker can finish steps 2 and 3.
+
+## MCP with consent, Dec 12 (P3)
+
+Verdict for shipping `rovo:mcp`: **GO**, with one open item (spot-check wording, below). Taken on development 2.28.0 (commit 2f0e5c3), site walter-dev, by Inspector 2.19.0. Evidence: `docs/evidence/bonus-2026-12/mcp/` (`A_probe_notes_partial.txt`, `A_probe_forge_logs_raw.txt`, `A_probe_switch_disabled.jpg`, `B_partial_notes.txt`, `B_tool_calls_and_snapshots.txt`, `B_ea_dev_forge_logs_raw.txt`). Times are machine clock (ET).
+
+- V, row 7b over MCP (probe app, one-atlas-ezxx): the consent screen matched Dec 11 ("Read, Write, and Search", one site) and was accepted as approved. `tools/list` returned one tool, `probe-echo_development` (the MCP name carries the environment suffix). One call: `payload.context` has cloudId, moduleKey, userAccess (no account ID); the second argument has installContext, installation, principal (one key, accountId), workspaceId; `asUser()` issue read 200 and `asUser()` mypermissions 200 with BROWSE_PROJECTS true. I: principal.accountId is the consenting user (asUser works); the probe could not compare the ID without a new scope, so the real app settles it. The probe app's switch is now Disabled.
+- V, row 7e on the real app (Earned Autonomy development, walter-dev): admin wording "Expose tools to MCP-compatible apps ... gives access to perform any action the app is capable of, on behalf of users" (per app, confirm dialog). Enabled for this app only, left ON. Consent: "Read, Write, and Search", Walter-dev only, accepted. `tools/list`: exactly `who-can-close_development` and `why-refused_development`, READ-ONLY and IDEMPOTENT, descriptions as in the manifest.
+- V, answers: all nine calls returned real answers, never the fail-closed line, so (I) the server-side principal equalled `myself` on every call. who-can-close for VPN, Hardware and Software matched the Agents page; an unknown type gave "I do not know that request type. Known types: VPN, Hardware, Software." why-refused gave the A13 dated wording for HELP-159 and HELP-193, "No refusal is available ..." for HELP-147, "You can't see that ticket." for a missing key (HELP-1, HELP-99999), "Tell me a ticket key." for malformed input.
+- V, no write: the Agents page counts, statuses and sentences are identical before and after (only the waiting clock moved); forge logs show ten tool lines and no storage, write or error line.
+- Open (I): the VPN answer says Heron's "Spot check: 6 fixed, labelled DEMO FIXTURE" while the page says "about 1 in 5", and HELP-159's text says a reviewer checks it. Against boundary 7 and B.5, someone should confirm a person could see both in Jira.
+- NOT RUN: step D (no fixture without new setup); comparison with the ticket panel (the panel is the Kestrel scripted actor with write buttons, not clicked); a non-owner caller (B4 live).
+
+## MCP on production, Dec 13 (P4)
+
+Verdict: **PASS**. Production Earned Autonomy 2.2.0 (app 4bf62981..., production install), site one-atlas-ezxx, Inspector 2.19.0 with `MCP_AUTO_OPEN_ENABLED=false`, opened in Chrome. Evidence: `docs/evidence/bonus-2026-12/mcp-production/` (`tools_list_raw.json`, `tool_calls_verbatim.txt`, `forge_logs_production_extract.txt`, `f36_prod.jpg`; the redacted f37 frame is `docs/submission/video/frames_live_d9c/f37_prod_raw_1280x609_redacted.png`, and its unredacted original is kept locally: shows a personal name or account ID). Times are machine clock (ET).
+
+- V, admin (11:27 to 11:28): the row is "Earned Autonomy", no DEV tag, Version 2.2.0 Up to date, one-atlas-ezxx, owner account (teal avatar). Wording unchanged from Dec 11/12 ("Expose tools to MCP-compatible apps ... gives access to perform any action the app is capable of, on behalf of users"). Before: Disabled. Enabled at 11:28 after the confirm dialog. After: Enabled.
+- V, consent (11:30): "MCP Inspector is requesting access to Earned Autonomy", callback http://127.0.0.1:6274/oauth/callback, Site chosen: One-atlas-ezxx only (the dropdown also listed Walter-dev, not selected), "Read, Write, and Search". Same as Dec 12. Accept clicked once.
+- V, `tools/list` (16:30:09 UTC): exactly `who-can-close` and `why-refused`. Production has no `_development` suffix. Both annotated readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint false (Inspector shows READ-ONLY and IDEMPOTENT). Descriptions and input schemas (requestType, issueKey; both required; additionalProperties false) as in the manifest; raw JSON in `tools_list_raw.json`.
+- V, nine calls (11:30:46 to 11:33:27), all real answers, none the fail-closed line: VPN, Hardware, Software, unknown type (Printer); HELP-42 (refused Sun 9:39 AM EST), HELP-36 (Dec 10 5:14 PM EST spot check), HELP-1 (no refusal), HELP-99999 ("You can't see that ticket."), malformed input ("Tell me a ticket key."). Verbatim in `tool_calls_verbatim.txt`; Eight answers matched the corresponding PROD1 Rovo answers word for word, and the malformed-input case was exercised only in MCP. I: principal equalled the consenting user on every call (same inference as P3).
+- V, no write: Agents page before (11:29) and after (11:34) identical (10 awaiting, 32 closed by Kestrel, chart 33/32/44/43/41/9/10, roster text). `forge logs -e production`: nine tool lines (answered x5, unknown-type, no-refusal, refused, bad-input), no decision, storage, write or error line.
+- Open (I), carried from P3: VPN and Software answers say "Spot check: 6 fixed, labelled DEMO FIXTURE", the page says "about 1 in 5".
+- Frames: page area was 1280x609 (window resize had no effect), so the reference 1280x665 was reached by repeating one background row (56 px) above the footer; the unpadded f36 capture is `f36_prod_raw_1280x609.jpg` in the same folder; the unpadded f37 capture is kept locally (shows a personal name or account ID), and its redacted copy is the PNG named above.
+- Cleanup: Inspector disconnected, "Clear OAuth" used (local state removed; the server-side revoke returned 400, so the grant may still exist at Atlassian), Inspector tab closed, Inspector processes stopped by pid. Production MCP switch turned OFF at about 11:35:50 and read back as Disabled.
+- NOT RUN: ticket panel comparison (panel has write buttons), non-owner caller, any other app or site.

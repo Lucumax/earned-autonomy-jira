@@ -51,8 +51,8 @@ Quoted: "yes, go ahead with the Jira settings on walter-dev, additional email ca
 
 ## Live setup, Wed Dec 9 2026 late afternoon
 - Walter in chat: "yes to all" (merge G2 locally, plus the open asks). Merged build/g2-sendback into build/overnight-2026-12-09 locally (630236e; nothing pushed). Codex G2 rounds: R1 5 findings, R2 5 blockers, round 3 fixes (946ae47) with less-authority decisions; no Codex round 4 (H21). Whole repo 515/515, typecheck 0. Variant (post-hoc): G1 0 of 30 at every p_detect; G2 4,4,1,1,1,1,1,1,1 of 30. Preregistered arm reproduces ac893c64...725a with the old engine block restored.
-- Requester: [owner email removed] accepted the invite (second "Walter Guevara" account, 70121:db06...). Set as sample requester on the admin page.
-- Admin page: Kestrel (712020:ab11...) on the roster as SCRIPTED ACTOR, Model A v3; Walter listed as reviewer for VPN, Hardware, Software and as granter.
+- Requester: [owner email removed] accepted the invite (second "Walter [site owner]" account, account ID not reproduced here). Set as sample requester on the admin page.
+- Admin page: Kestrel (account ID not reproduced here) on the roster as SCRIPTED ACTOR, Model A v3; Walter listed as reviewer for VPN, Hardware, Software and as granter.
 - Probe 5 (seed), live: the app created project HELP "Employee Help" (service_desk, company-managed) itself; stopped at request types (no create API) as designed; orchestrator added VPN, Hardware, Software request types (portal group General). Next run stopped at HELP-1 with HTTP 401: Service Management request calls as the app are refused. Fix fd08898 (commit "forge: create sample requests as the admin user"): request creation and adding the customer now run asUser. Redeployed; the admin page now asks the admin to "Allow access" (user consent for the app's scopes): left for Walter (an OAuth grant on his account).
 - Storage self-test code still AMBER (awaiting Walter's "Confirm this code").
 - UX gap found live: the admin page shows the Load result only at the top of the page; after scrolling to the button nothing visible happens. Fix later (show the result next to the button).
@@ -61,7 +61,7 @@ Quoted: "yes, go ahead with the Jira settings on walter-dev, additional email ca
 - Status: NOT FINISHED. The build is deployed to development on walter-dev; the live proof has not been run.
 - Blocked on "Allow access" for [owner email removed]: pressing Load demo data still returns the consent screen. HELP holds 0 tickets (JQL check, 10 PM). The asUser fix (fd08898) is deployed but UNPROVEN live.
 - Storage self-test code: still AMBER, not confirmed by Walter. Probe 0 is GO only after that confirmation.
-- Allowlist account 712020:a7f8... is this app's own account ("Earned Autonomy", accountType app); the seed loader adds it by design (src/forge/seed.ts step 2). Nobody added it by hand.
+- Allowlist account ID not reproduced here is this app's own account ("Earned Autonomy", accountType app); the seed loader adds it by design (src/forge/seed.ts step 2). Nobody added it by hand.
 - NOT RUN: probes 1 to 4, probe 6, the three path checks (native, REST as actor, bulk), A5 timing, live A12. NOT DONE: "Ready for review" status, validator attached to every transition into Done.
 - Next action: Walter grants access and opens a new work window; then Load, workflow and validator, probes 1 to 4.
 

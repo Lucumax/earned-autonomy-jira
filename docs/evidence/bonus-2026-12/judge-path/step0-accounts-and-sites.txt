@@ -1,0 +1,10 @@
+J1 step 0 capture, Sat 2026-12-12. Text notes of what the Chrome screens said. No addresses, tokens or cookies recorded.
+
+1. start.atlassian.com redirected to Atlassian Home of the owner account (teal avatar). Apps listed: Jira, Confluence, Bitbucket, JSM, Assets, CSM, Analytics, all on site "walter-dev". Frequently visited: "Employee Help" (a Jira space).
+2. Account menu > "Switch account" > chooser listed one Atlassian account only (the owner). "Add another account" > "Log in to continue" with Email, Passkey, Google, Microsoft, Apple, Slack.
+3. "Google" > Google account chooser listed three Google accounts and "Use another account". The second account was picked (listed in the task record as the second account). Google screen: "Sign in to Atlassian ... You'll share this info about you: name and profile picture, email address". Continue pressed (no password or code asked).
+4. Result: Atlassian Home of the second account (navy avatar). Apps: Jira, JSM, Trello, Teams; site shown: "walter-dev". No Confluence/Assets.
+5. id.atlassian.com/manage-profile/email confirmed the second account is signed in; "Log in with Google enabled".
+6. admin.atlassian.com (second account) listed two organizations: "one-atlas-ezxx" and "walter-dev". Both are the owner's sites (it is an admin or member there). Neither is clean.
+7. www.atlassian.com/try/cloud/signup?bundle=jira-service-management&edition=free first showed "Welcome back" for the OWNER (that page keeps its own session); "Switch account" > chooser now listed both accounts; second account picked. Page then said, for the second account: "Jira Service Management / walter-dev  [Go to workspace]" and the link "or create a new workspace". Only one workspace is listed, walter-dev, which belongs to the owner and has the apps installed.
+8. Pressing "create a new workspace" was refused by the Claude Code auto-mode permission classifier ("Destructive or Unwanted Actions"). Not retried or worked around.

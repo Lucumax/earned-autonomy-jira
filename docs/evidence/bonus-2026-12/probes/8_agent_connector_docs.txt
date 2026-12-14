@@ -1,0 +1,5 @@
+Source: developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent-connector/ (read 2026-12-11)
+Status: no Preview/GA label on the page (the Skill and MCP pages are labelled Preview); no sign-up step mentioned.
+Needs: a remote agent running an Agent2Agent 1.0 server, JSON-RPC 2.0, sync (55 s) and optional streaming (900 s) and push; declared via `remotes` + `endpoint`; productContexts: jira only; scope read:jira-work.
+Acting account: not stated in one place. The connector gets its own agent user (the app system user is no longer mentionable); push callbacks use appUserToken or appSystemToken; the conversation owner's user context is used for GetTask and final delivery; non-production invocations can fail if the triggering user is not an app contributor.
+Nothing deployed, no server, no spend.

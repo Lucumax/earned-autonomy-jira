@@ -1,0 +1,22 @@
+# Draft 6 narration (ElevenLabs Alice), one line per shot. Codex SCRIPT_D6 + D6B honesty fixes applied; story order: hook, why, cast, how it works, live proof by ~0:50, what we built, evidence, value, close.
+You asked IT to fix your VPN access. The ticket says Done. You still can't log in. Should the agent that closed it be allowed to close the next one on its own?
+Help desks are adding AI agents. Someone has to decide how much of their work a person checks. Today that's mostly all or nothing, and nobody can see why. That's the problem we chose.
+Meet the cast. Leo, a new hire, can't reach the VPN. Maya runs the help desk. Kestrel is the agent. In this demo, it's a simple script.
+The rule. A new agent starts with every close reviewed. It earns the right to close one ticket type at a time, from closes a person approved and nobody reopened. Maya grants it, and spot checks continue. And if a requester reopens within thirty days, that type goes back to review.
+No AI decides. On the configured workflow, a Forge validator checks every move into Done, for the agents on the roster.
+Here it is, live in Jira Service Management. Kestrel tries to close Leo's ticket. Jira refuses. It hasn't earned VPN.
+Forty-four tickets are awaiting review.
+The Agents page. VPN: zero of three approvals.
+Maya checks three sample VPN requests, and approves them.
+Forty-one left.
+The app proposes trust for VPN. Maya grants it, for VPN only.
+Kestrel retries its queue. Thirty-two closes go through. Nine stay with Maya: six spot checks, fixed for this demo, and three Hardware tickets.
+Forty-four down to nine. Maya now reviews what's still uncertain.
+Leo's ticket was one of those closes. But Leo is still locked out, so he reopens it.
+Once Jira processes the reopen, it refuses Kestrel's next VPN close, and the refusal names Leo's ticket. Maya knows exactly why.
+Ten awaiting review. Kestrel is back on review for VPN.
+And Leo's ticket is open again. A different reviewer has to close it after the fix.
+We built two Forge apps. This footage is from our development site, and we repeated the run on a fresh site with the production build, set up by hand. Plus seven hundred and thirty-three automated tests, and a replay benchmark.
+In simulation, our original rule let through four to seven percent fewer severity-weighted wrong closes than random checks with the same review budget. The rule we shipped is stricter. And checking everything still catches more.
+Why it matters. For help desk leads: check less, on evidence. For Atlassian, in our view: agent governance inside Jira's own workflow. For agent vendors and Forge builders: agents with their own Jira account earn permission, instead of asking for it.
+Maya gave Kestrel the right to close VPN requests. Leo reopened one, and Jira took it back. Agents shouldn't get trust by default. With Earned Autonomy, they earn it, from the people they serve, one ticket type at a time.

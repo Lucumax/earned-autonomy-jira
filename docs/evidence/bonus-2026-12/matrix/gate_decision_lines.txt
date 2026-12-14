@@ -1,0 +1,25 @@
+# VERIFY1 gate decision lines, 2026-12-12 04:31Z to 04:52Z (Dec 11 11:31 PM to 11:52 PM EST), walter-dev, development 2.27.0.
+# Source: `forge logs -e development` (read-only, run from the eaj-bonus worktree), copied as printed during the run, log ids removed.
+# Account IDs replaced: KESTREL = Kestrel app account, PERSON = site owner. forge logs returns only the latest ~100 lines, so older lines could not be re-pulled at the end; these are the lines seen at the time.
+04:31:13.404Z {"issue":"HELP-185","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:32:33.756Z {"issue":"HELP-186","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:33:43.454Z {"issue":"HELP-187","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:34:23.528Z {"issue":"HELP-188","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:35:01.365Z {"issue":"HELP-189","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:35:39.732Z {"issue":"HELP-190","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:38:25.594Z {"issue":"HELP-191","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:38:39.929Z event shape line (trigger) for the HELP-185 reopen (Jira changelog created 04:38:39.019Z, by the requester)
+04:39:36.419Z {"issue":"HELP-193","closer":"KESTREL","pass":false,"code":"LOST_TRUST:HELP-185","row":7,"text":"Needs review again: HELP-185 was reopened by its requester at 11:38 PM EST."}
+04:40:24.432Z event shape line (trigger) for the HELP-191 reopen (Jira changelog created 04:40:23.415Z, by the requester)
+04:40:25.373Z {"issue":"HELP-192","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}   <- admitted 1.96 s after the reopen click
+04:41:55.765Z {"issue":"HELP-194","closer":"KESTREL","pass":false,"code":"LOST_TRUST:HELP-191","row":7,"text":"Needs review again: HELP-191 was reopened by its requester at 11:40 PM EST."}
+04:43:08.406Z {"issue":"HELP-163","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}   (REST transition, browser session, no API token)
+04:43:13.177Z {"issue":"HELP-185","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}   (bulk REST, 3 issues)
+04:43:13.853Z {"issue":"HELP-191","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}
+04:43:14.414Z {"issue":"HELP-194","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}
+04:47:10.553Z {"issue":"HELP-195","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}   (panel Approve)
+04:47:45.056Z {"issue":"HELP-196","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}   (panel Approve)
+04:48:14.053Z {"issue":"HELP-197","closer":"PERSON","pass":true,"code":"PERSON","row":3,"text":"Closed by a person."}   (panel Approve)
+04:50:06.046Z {"issue":"HELP-159","closer":"KESTREL","pass":false,"code":"SPOT_CHECK","row":6,"text":"Spot check: a reviewer checks this one."}
+04:51:42.303Z {"issue":"HELP-166","closer":"KESTREL","pass":true,"code":"TRUSTED_CLOSE","row":5,"text":"Trusted close"}
+04:52:06.269Z event shape line (trigger) for the HELP-166 reopen (Jira changelog created 04:52:04.312Z, by the owner, who is not the requester)

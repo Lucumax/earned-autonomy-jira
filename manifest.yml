@@ -29,6 +29,54 @@ modules:
       render: native
       resolver:
         function: resolver-fn
+  rovo:agent:
+    - key: agent-manager
+      name: Agent Manager
+      description: Read-only. Says which AI agents have earned the right to close
+        tickets of a request type, and why a close was refused. It cannot grant,
+        approve or change anything.
+      prompt: resource:rovo-resources;prompts/agent-manager.txt
+      conversationStarters:
+        - Which agents can close VPN tickets?
+        - Why was HELP-41 refused?
+      actions:
+        - who-can-close
+        - why-refused
+  rovo:mcp:
+    - key: earned-autonomy-tools
+      name: Earned Autonomy tools
+      tools:
+        - who-can-close
+        - why-refused
+  action:
+    - key: who-can-close
+      name: Who can close a request type
+      function: tool-who-fn
+      actionVerb: GET
+      description: Read-only. Returns each AI agent's status for one request type
+        (Trusted, Needs review, Hold or Paused), one sentence per agent, plus a
+        line that people close as usual. Use for any question about what an
+        agent may close. Changes nothing.
+      inputs:
+        requestType:
+          title: Request type
+          type: string
+          required: true
+          description: The request type name, for example VPN, Hardware or Software.
+    - key: why-refused
+      name: Why a close was refused
+      function: tool-why-fn
+      actionVerb: GET
+      description: Read-only. Returns the gate's own text for the latest saved
+        refusal of an agent's attempt to close one ticket, with the agent's name
+        and time; says so if the latest decision is not a refusal. Use for
+        questions about a refused close. Changes nothing.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example HELP-41.
   trigger:
     - key: issue-events
       function: trigger-fn
@@ -49,11 +97,17 @@ modules:
       timeoutSeconds: 300
     - key: resolver-fn
       handler: index.handler
+    - key: tool-who-fn
+      handler: index.whoCanClose
+    - key: tool-why-fn
+      handler: index.whyRefused
 resources:
   - key: agents-ui
     path: static/agents-ui/build
   - key: admin-ui
     path: src/admin/index.tsx
+  - key: rovo-resources
+    path: src/rovo
 permissions:
   scopes:
     - read:jira-work

@@ -1,0 +1,17 @@
+{
+  "note": "tools/list response as shown by Inspector 2.19.0 (message 16:30:09 UTC = 11:30:09 ET), production Earned Autonomy 2.2.0, one-atlas-ezxx. Copied from the Inspector page text.",
+  "tools": [
+    {
+      "name": "who-can-close",
+      "description": "Read-only. Returns each AI agent's status for one request type (Trusted, Needs review, Hold or Paused), one sentence per agent, plus a line that people close as usual. Use for any question about what an agent may close. Changes nothing.",
+      "inputSchema": {"type":"object","required":["requestType"],"properties":{"requestType":{"type":"string","title":"Request type","description":"The request type name, for example VPN, Hardware or Software."}},"additionalProperties":false},
+      "annotations": {"title":"Who can close a request type","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+    },
+    {
+      "name": "why-refused",
+      "description": "Read-only. Returns the gate's own text for the latest saved refusal of an agent's attempt to close one ticket, with the agent's name and time; says so if the latest decision is not a refusal. Use for questions about a refused close. Changes nothing.",
+      "inputSchema": {"type":"object","required":["issueKey"],"properties":{"issueKey":{"type":"string","title":"Issue key","description":"The Jira issue key, for example HELP-41."}},"additionalProperties":false},
+      "annotations": {"title":"Why a close was refused","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+    }
+  ]
+}

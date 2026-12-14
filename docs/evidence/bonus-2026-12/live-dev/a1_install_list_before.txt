@@ -1,0 +1,28 @@
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 14.2.0 to 16.1.0.
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ c9658d8e-f4e6-4e79-b6d1-727772b8a25e │ production  │ Site         │ one-atlas-ezxx.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/4bf62981-307e-448b-9b23-b7a4c0ab043c/monitoring/installations
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 14.2.0 to 16.1.0.
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a9d2baf8-9ab0-4af0-a29f-3c83c0586ac4 │ development │ Site         │ walter-dev.atlassian.net: Jira     │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ c9658d8e-f4e6-4e79-b6d1-727772b8a25e │ production  │ Site         │ one-atlas-ezxx.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/4bf62981-307e-448b-9b23-b7a4c0ab043c/monitoring/installations

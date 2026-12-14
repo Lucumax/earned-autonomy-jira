@@ -6,7 +6,6 @@ Every ticket is SAMPLE data except HELP-61, 62 and 63 (path probes, not deleted 
 |---|---|
 | `gate-decisions.txt` | All 83 decisions the close gate logged, in log order (time, then the record) |
 | `ticket-history.txt` | HELP-1 to 63: title, status, assignee, requester, labels, every status and assignee move (UTC) |
-| `roster-before-grant.jpg` | Agents page before the grant |
 | `kestrel-refusals.jpg` | Kestrel's last queue pass: 1 closed, 9 refused, with reasons |
 | `chart-44-41-9.jpg` | "Needs you" 44, 41, 9 |
 

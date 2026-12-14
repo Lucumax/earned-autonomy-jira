@@ -1,0 +1,40 @@
+P4 MCP on production, Dec 13 2026. Earned Autonomy production 2.2.0, site one-atlas-ezxx, Inspector 2.19.0. Times: machine clock ET (Inspector log time is UTC, +5h). V = seen.
+Every call returned OK and a real answer; none returned the fail-closed line "I cannot read the record right now."
+
+11:30:46 who-can-close requestType=VPN (4846 ms)
+Kestrel, VPN: Needs review again: HELP-41 was reopened by its requester at 5:14 PM EST.
+Heron, VPN: Trusted since 4:00 AM EST by Walter [site owner]. Spot check: 6 fixed, labelled DEMO FIXTURE.
+Wren, VPN: Needs review again: HELP-58 was reopened by its requester at 4:01 AM EST.
+People close as usual; listed reviewers approve.
+
+11:31:30 who-can-close requestType=Hardware (3504 ms)
+Kestrel, Hardware: Needs review. 2 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+Heron, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+Wren, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+People close as usual; listed reviewers approve.
+
+11:31:47 who-can-close requestType=Software (1743 ms)
+Kestrel, Software: Trusted since 4:00 AM EST by Walter [site owner]. Spot check: 6 fixed, labelled DEMO FIXTURE.
+Heron, Software: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+Wren, Software: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+People close as usual; listed reviewers approve.
+
+11:32:02 who-can-close requestType=Printer (unknown type)
+I do not know that request type. Known types: VPN, Hardware, Software.
+
+11:32:21 why-refused issueKey=HELP-42 (3702 ms)
+On 2026-12-13 at 9:39 AM EST, Kestrel's close of HELP-42 was refused: Needs review: Kestrel is not yet trusted for Hardware. This is the latest agent decision on record; later closes by people are not listed here.
+
+11:32:42 why-refused issueKey=HELP-36
+On 2026-12-10 at 5:14 PM EST, Kestrel's close of HELP-36 was refused: Spot check: a reviewer checks this one. This is the latest agent decision on record; later closes by people are not listed here.
+
+11:32:57 why-refused issueKey=HELP-1 (ticket with no refusal)
+No refusal is available in the latest saved decision for HELP-1.
+
+11:33:12 why-refused issueKey=HELP-99999 (key does not exist)
+You can't see that ticket.
+
+11:33:27 why-refused issueKey="not a ticket key" (malformed)
+Tell me a ticket key.
+
+Comparison (V where stated): Eight answers matched the corresponding PROD1 Rovo answers word for word, and the malformed-input case was exercised only in MCP. The Rovo answers are recorded in PROD1 part 2 (09:41-09:43 ET; docs/evidence/bonus-2026-12/production/part2_rovo_answers_and_logs.txt), except HELP-1 here is the Done ticket with no refusal (same text). Agents page roster text (Kestrel VPN HELP-41 reopened 5:14 PM EST, Hardware 2 of 3 approved, Software Trusted granted by Walter [site owner]; Heron VPN Trusted; Wren VPN HELP-58 reopened 4:01 AM EST; Hardware and Software 0 of 3) agrees with the VPN/Hardware/Software answers. Page says "Spot check about 1 in 5"; the VPN and Software answers say "Spot check: 6 fixed, labelled DEMO FIXTURE" (same open item as P3). The ticket panel was NOT opened this run (it carries write buttons); the HELP-42 panel text "Needs review: Kestrel is not yet trusted for Hardware." at Sun 9:39 AM EST was recorded in PROD1 and matches the why-refused answer.

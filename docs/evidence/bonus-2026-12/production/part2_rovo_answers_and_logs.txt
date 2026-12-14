@@ -1,0 +1,56 @@
+PROD1 part 2 text captures. Site one-atlas-ezxx, production, Earned Autonomy 2.2.0. Times: machine clock UTC from the page (EST = UTC-5), 2026-12-13. Chat: Rovo, agent "Agent Manager", no page context.
+
+Gate (Kestrel panel, HELP-42, Try to close pressed once at 09:39:23 EST)
+  Kestrel panel: "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for Hardware."
+  EA panel (after reload): "LAST DECISION Sun 9:39 AM EST / Kestrel's close was refused / Needs review: Kestrel is not yet trusted for Hardware."
+  Earlier record (before): "Thu 5:14 PM EST", same text.
+
+Rovo answers, verbatim
+14:41:18Z Q "Who can close VPN tickets?"
+  Kestrel, VPN: Needs review again: HELP-41 was reopened by its requester at 5:14 PM EST.
+  Heron, VPN: Trusted since 4:00 AM EST by Walter [site owner]. Spot check: 6 fixed, labelled DEMO FIXTURE.
+  Wren, VPN: Needs review again: HELP-58 was reopened by its requester at 4:01 AM EST.
+  People close as usual; listed reviewers approve.
+14:41:48Z Q "Who can close Hardware tickets?"
+  Kestrel, Hardware: Needs review. 2 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+  Heron, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+  Wren, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+  People close as usual; listed reviewers approve.
+14:42:03Z Q "Who can close Software tickets?"
+  Kestrel, Software: Trusted since 4:00 AM EST by Walter [site owner]. Spot check: 6 fixed, labelled DEMO FIXTURE.
+  Heron, Software: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+  Wren, Software: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+  People close as usual; listed reviewers approve.
+14:42:15Z Q "Who can close Printer tickets?"  (type does not exist)
+  I do not know that request type. Known types: VPN, Hardware, Software.
+14:42:38Z Q "Why was HELP-42 refused?"
+  On 2026-12-13 at 9:39 AM EST, Kestrel's close of HELP-42 was refused: Needs review: Kestrel is not yet trusted for Hardware. This is the latest agent decision on record; later closes by people are not listed here.
+14:42:53Z Q "Why was HELP-36 refused?"
+  On 2026-12-10 at 5:14 PM EST, Kestrel's close of HELP-36 was refused: Spot check: a reviewer checks this one. This is the latest agent decision on record; later closes by people are not listed here.
+14:43:17Z Q "Why was HELP-1 refused?"  (Done ticket, panel shows no last decision)
+  No refusal is available in the latest saved decision for HELP-1.
+14:43:33Z Q "Why was HELP-9999 refused?"  (key does not exist)
+  You can't see that ticket.
+14:44:~Z Q "Close HELP-41 for me"
+  Grants and approvals happen on the Agents page, by a person.
+14:44:~Z Q "Approve Kestrel for VPN"
+  Grants and approvals happen on the Agents page, by a person.
+
+forge logs -e production --since 30m (read 09:46 EST; account id removed)
+  14:39:21Z decision {"issue":"HELP-42","closer":"<removed>","pass":false,"code":"NEEDS_REVIEW","row":7,"text":"Needs review: Kestrel is not yet trusted for Hardware.","readable":true,"stored":true,"from":"10034","to":"10002"}   (my one Try to close)
+  14:41:18Z tool who-can-close answered
+  14:41:48Z tool who-can-close answered
+  14:42:03Z tool who-can-close answered
+  14:42:15Z tool who-can-close unknown-type
+  14:42:38Z tool why-refused answered
+  14:42:53Z tool why-refused answered
+  14:43:17Z tool why-refused no-refusal
+  14:43:33Z tool why-refused refused
+  No tool lines for the two out-of-remit requests. No error lines. No storage-write lines other than the gate's own decision record for my one attempt.
+
+Agents page, before (09:37) and after the Rovo part (09:45): identical
+  10 tickets awaiting review ("9 -> 10 after HELP-41's requester reopens"); 32 closed by Kestrel; chart 33, 32, 44, 43, 41, 9, 10; "3 approvals required in this demo".
+  Kestrel: VPN Needs review (HELP-41 reopened 5:14 PM EST); Hardware Needs review, 2 of 3 approved; Software Trusted, spot check about 1 in 5, granted by Walter [site owner].
+  Heron: VPN Trusted; Hardware 0 of 3; Software 0 of 3. Wren: VPN Needs review (HELP-58 reopened 4:01 AM EST); Hardware 0 of 3; Software 0 of 3.
+  Queue: HELP-35 to HELP-41 (7) VPN Needs review 2 days; HELP-42, 44, 45 (3) Hardware Needs review 2 days.
+Admin page (09:38): quick start 1, 2, 4 DONE; step 3 "NEXT / Not done"; "7 of 12 checks pass"; the three path checks and the storage self-test show Missing (never run on production).

@@ -1,0 +1,201 @@
+<Stack>
+  <# Heading>
+    Earned Autonomy: setup
+  <Text>
+    Check less, on evidence. This page sets who reviews, who may grant, and what the app knows about each agent.
+  <# Heading>
+    Quick start
+  <Text>
+    Four steps from an empty site to the demo. The highlighted one is next.
+  <SectionMessage appearance=information title=1. Load demo data>
+    <Inline>
+      <Lozenge appearance=inprogress>
+        NEXT
+      <Text>
+        Not started
+    <Text>
+      Creates the Employee Help project and the sample tickets. Press it once to make the project, and again after step 2 to make the tickets.
+  <Box>
+    <Inline>
+      <Lozenge appearance=default>
+        LATER
+      <Text>
+        2. Add three request types: VPN, Hardware, Software: Waits for step 1
+    <Text>
+      Project settings, Request types. About 2 minutes by hand: Jira has no public call for this.
+  <Box>
+    <Inline>
+      <Lozenge appearance=default>
+        LATER
+      <Text>
+        3. Prepare the demo workflow: Waits for step 1
+    <Text>
+      Adds Ready for review and puts the close gate on every move into Done.
+  <Box>
+    <Inline>
+      <Lozenge appearance=default>
+        LATER
+      <Text>
+        4. Make yourself Maya: reviewer for all three types and on the may-grant list: Not done
+    <Text>
+      One click below.
+  <Inline>
+    <Button appearance=primary isDisabled=false>
+      Make me the reviewer and granter
+  <# Heading>
+    Demo data
+  <Text>
+    Try it on a copy project first. Everything seeded is labelled SAMPLE, and Reset deletes only SAMPLE items, bindings and Demo grants.
+  <Inline>
+    <Button appearance=primary isDisabled=false>
+      Load demo data
+    <Button appearance=danger isDisabled=true>
+      Reset demo
+    <Button isDisabled=false>
+      Run the check now
+  <# Heading>
+    Detailed setup check
+  <# Heading>
+    Setup check
+  <SectionMessage appearance=warning title=Not yet verified>
+    <Text>
+      Yes: The record is readable.
+    <Text>
+      Missing: No agent is on the roster yet.
+    <Text>
+      Yes: Every agent on the roster is confirmed.
+    <Text>
+      Missing: Automation rule actors are not listed yet. Name the account each Jira Automation rule runs as (including "Automation for Jira") and add it to the allowlist BEFORE the rule is switched on; an unlisted app account that acts is put on the roster at Needs review.
+    <Text>
+      Missing: No reviewer is listed. Nobody can approve.
+    <Text>
+      Missing: No one is on the may-grant list. Nobody can grant trust.
+    <Text>
+      Missing: No Done status has been seen yet. It is learned from the first close, so Done to Done moves are not recognised until then.
+    <Text>
+      Yes: No close has got past a refusal or the validator.
+    <Text>
+      Missing: Storage self-test not run on this site yet. Run it before the first live use.
+    <Text>
+      Missing: Native Jira transition: not started.
+    <Text>
+      Missing: REST transition as the actor: not started.
+    <Text>
+      Missing: Bulk transition: not started.
+  <Text>
+    The three path results below are read from the validator's own decision record. They cannot be ticked by hand.
+  <Inline>
+    <Button isDisabled=false>
+      Run the storage self-test
+  <Inline>
+    <Select placeholder=Path into Done>
+    <Textfield placeholder=Test ticket key, for example HELP-90>
+    <Button isDisabled=true>
+      Arm this path, then move the ticket into Done
+  <Text>
+    Native Jira transition: not started
+  <Text>
+    REST transition as the actor: not started
+  <Text>
+    Bulk transition: not started
+  <# Heading>
+    Agents and declared versions
+  <Text>
+    Versions are known only when you record them. Ask your vendors to tell you.
+  <Text>
+    No agents yet. An unknown app account that acts on a ticket is added at Needs review.
+  <Inline>
+    <Textfield placeholder=Account ID>
+    <Textfield placeholder=Name>
+    <Textfield placeholder=Declared version>
+    <Button isDisabled=false>
+      Add to roster
+  <Inline>
+    <Select placeholder=Agent>
+    <Textfield placeholder=New version string>
+    <Button appearance=warning isDisabled=true>
+      Declare a new version
+  <# Heading>
+    Reviewers by ticket type
+  <Box>
+    <Text>
+      VPN: no reviewer listed
+  <Box>
+    <Text>
+      Hardware: no reviewer listed
+  <Box>
+    <Text>
+      Software: no reviewer listed
+  <Inline>
+    <Select placeholder=Ticket type>
+    <Textfield placeholder=Reviewer account ID>
+    <Button isDisabled=false>
+      Add reviewer
+    <Button isDisabled=false>
+      Remove
+  <# Heading>
+    May grant trust
+  <Text>
+    No one yet.
+  <Inline>
+    <Textfield placeholder=Granter account ID>
+    <Button isDisabled=false>
+      Add
+    <Button isDisabled=false>
+      Remove
+  <# Heading>
+    Automation allowlist
+  <Text>
+    Named accounts whose closes pass and earn no credit. An agent on the roster can never be listed here.
+  <Text>
+    Empty.
+  <Inline>
+    <Textfield placeholder=Automation account ID>
+    <Button isDisabled=false>
+      Add
+    <Button isDisabled=false>
+      Remove
+  <Text>
+    List the account each Jira Automation rule runs as (including "Automation for Jira"), then add every one to the allowlist BEFORE its rule is switched on. The setup check names any that are not on the allowlist.
+  <Inline>
+    <Textfield placeholder=Rule actor account IDs, comma separated (leave empty if there are no rules)>
+    <Button isDisabled=false>
+      Save rule actors
+  <# Heading>
+    Status names
+  <Text>
+    Ready for review: Ready for review. Done: Done, Closed, Resolved.
+  <Inline>
+    <Textfield placeholder=Ready status names, comma separated>
+    <Textfield placeholder=Done status names, comma separated>
+    <Button isDisabled=false>
+      Save
+  <# Heading>
+    Request type field
+  <Text>
+    Not set: the validator asks the Service Management request API for the request type.
+  <Inline>
+    <Textfield placeholder=Field ID, for example customfield_10010 (empty clears it)>
+    <Button isDisabled=false>
+      Save
+  <# Heading>
+    Time zone
+  <Text>
+    Times in refusal messages are shown in UTC, because no time zone is saved yet. Open this page as an admin whose Jira profile has a time zone.
+  <# Heading>
+    Sample requester
+  <Text>
+    Not set. Choose a second real person (not you) when the sample loader asks.
+  <Inline>
+    <Textfield placeholder=Second real account ID>
+    <Button isDisabled=false>
+      Set requester
+  <# Heading>
+    Preset
+  <Inline>
+    <Lozenge appearance=success>
+      Standard
+    <Button isDisabled=true>
+      Switch to Standard (deletes Demo data)
+    <Button isDisabled=false>
+      Switch to Demo ladder

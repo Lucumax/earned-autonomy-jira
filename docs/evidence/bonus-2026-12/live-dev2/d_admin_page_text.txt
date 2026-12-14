@@ -1,0 +1,5 @@
+# Admin page text, walter-dev, development 2.27.0, 2026-12-11 (account ID in the allowlist omitted)
+Quick start: 1 DONE Load demo data; 2 DONE Add three request types; 3 OPTIONAL Prepare the demo workflow: Not done; 4 DONE Make yourself Maya.
+Intro line: "Four steps from an empty site to the demo. Every setup check passes, so a step that is not done is optional."
+Setup check: DONE "Every check passes." / "12 of 12 checks pass."
+No NEXT label anywhere in the page text.

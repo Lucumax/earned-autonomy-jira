@@ -32,7 +32,9 @@ export function NeedsChart({ series }: { series: SeriesPoint[] }) {
   const padR = 16;
   const tail = phone ? 46 : 58;
   // Phone: neighbouring captions take turns on two rows under the axis, so each step can keep its cause.
-  const bottom = phone ? 96 : 58;
+  // The bottom margin follows the tallest caption, so a three-line caption on the second row stays inside the card (never less than 96).
+  const capLines = Math.max(1, ...series.map((s) => wrap(s.caption, phone ? 12 : 16).length));
+  const bottom = phone ? Math.max(96, 22 + (capLines * 16 + 2) + (capLines - 1) * 16 + 16) : 58;
   const top = 34 + lossRows * 17;
   const base = H - bottom;
   const max = Math.max(1, ...series.map((s) => s.value));

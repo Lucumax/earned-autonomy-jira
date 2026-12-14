@@ -1,0 +1,37 @@
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 14.2.0 to 16.1.0.
+
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+
+C:\Walter\AI Agents\.worktrees\eaj-bonus\manifest.yml
+0:0     warning  The "app.rovo" field is now required when using rovo:skill or rovo:mcp modules. Update your manifest before 5 Jan 2027 to avoid future deployment failures.  MANIFEST_INVALID_RULE
+
+⚠ 1 issue (0 errors, 1 warning, 0 approvals)
+  Issue found is not automatically fixable with forge lint.
+----
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 14.2.0 to 16.1.0.
+
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+1 issue found. Run forge lint to review the warnings.
+
+Deploying Earned Autonomy to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Earned Autonomy to the development environment.
+
+ℹ The version of your app [2.26.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+
+Run forge storage entities indexes list -e development to check the status of the indexes.

@@ -1,0 +1,12 @@
+forge logs -e production --since 20m, read 11:34 ET (cwd eaj-bonus, read-only). Invocation ids removed. Times UTC (ET = UTC-5).
+INFO 2026-12-13T16:30:50Z [earned-autonomy] tool who-can-close answered
+INFO 2026-12-13T16:31:33Z [earned-autonomy] tool who-can-close answered
+INFO 2026-12-13T16:31:48Z [earned-autonomy] tool who-can-close answered
+INFO 2026-12-13T16:32:03Z [earned-autonomy] tool who-can-close unknown-type
+INFO 2026-12-13T16:32:24Z [earned-autonomy] tool why-refused answered
+INFO 2026-12-13T16:32:44Z [earned-autonomy] tool why-refused answered
+INFO 2026-12-13T16:32:58Z [earned-autonomy] tool why-refused no-refusal
+INFO 2026-12-13T16:33:14Z [earned-autonomy] tool why-refused refused
+INFO 2026-12-13T16:33:28Z [earned-autonomy] tool why-refused bad-input
+Nine tool lines for nine calls. No decision, storage, write or error line in the window.
+(Not shown: the tools/list call, which leaves no app log line.)

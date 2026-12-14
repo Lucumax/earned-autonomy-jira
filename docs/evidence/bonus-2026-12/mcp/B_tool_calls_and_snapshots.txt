@@ -1,0 +1,37 @@
+P3 phase 2, step B on Earned Autonomy (development) 2.28.0 (commit 2f0e5c3), walter-dev, 2026-12-12 18:03 to 18:09 ET by machine clock (Inspector log time = UTC, 23:0x). V = seen. No emails, tokens or account IDs.
+Account: owner account (admin of both orgs), consent and admin pages. Inspector tool calls use the Inspector's own token.
+
+TOOLS/LIST (V): exactly two tools, as MCP names them: who-can-close_development and why-refused_development. Both flagged READ-ONLY and IDEMPOTENT by the Inspector.
+ who-can-close_development: "Read-only. Returns each AI agent's status for one request type (Trusted, Needs review, Hold or Paused), one sentence per agent, plus a line that people close as usual. Use for any question about what an agent may close. Changes nothing." Input: "Request type" (string, required) "The request type name, for example VPN, Hardware or Software."
+ why-refused_development: "Read-only. Returns the gate's own text for the latest saved refusal of an agent's attempt to close one ticket, with the agent's name and time; says so if the latest decision is not a refusal. Use for questions about a refused close. Changes nothing." Input: "Issue key" (string, required) "The Jira issue key, for example HELP-41."
+ (Raw inputSchema JSON not captured; the Inspector's expanded message pane could not be read as text.)
+
+BEFORE snapshot of the walter-dev Agents page (V, 18:03-18:04 ET): 8 tickets awaiting review ("7 -> 8 after a reviewer reopens HELP-166"); 43 closed by Kestrel. Roster: Kestrel VPN Needs review (HELP-166 reopened by a reviewer, 11:52 PM EST), Hardware Needs review (HELP-185 reopened by its requester, 11:38 PM EST), Software Needs review (HELP-191 reopened by its requester, 11:40 PM EST). Heron VPN Trusted (spot check about 1 in 5, granted by Walter [site owner]), Hardware and Software Needs review 0 of 3 approved. Wren VPN Needs review (HELP-181 reopened by its requester, 4:01 AM EST), Hardware and Software 0 of 3 approved. Queue: HELP-158 to HELP-162, HELP-164, HELP-166 (7) VPN, waiting 2 days; HELP-193 Hardware, waiting 18 h 26 min.
+AFTER snapshot (V, 18:09-18:10 ET): identical in every count, status, name and sentence; only the waiting time moved (HELP-193: 18 h 31 min). Chart identical (7, 10, 9, 10, 7, then 8).
+
+CALLS (V; each returned a real answer, none returned the fail-closed line "I cannot read the record right now."):
+18:06:06 who-can-close VPN:
+ Kestrel, VPN: Needs review again: HELP-166 was reopened by a reviewer at 11:52 PM EST (staff reopen).
+ Heron, VPN: Trusted since 4:00 AM EST by Walter [site owner]. Spot check: 6 fixed, labelled DEMO FIXTURE.
+ Wren, VPN: Needs review again: HELP-181 was reopened by its requester at 4:01 AM EST.
+ People close as usual; listed reviewers approve.
+18:06:37 who-can-close Hardware:
+ Kestrel, Hardware: Needs review again: HELP-185 was reopened by its requester at 11:38 PM EST.
+ Heron, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+ Wren, Hardware: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+ People close as usual; listed reviewers approve.
+18:06:53 who-can-close Software:
+ Kestrel, Software: Needs review again: HELP-191 was reopened by its requester at 11:40 PM EST.
+ Heron / Wren, Software: Needs review. 0 of 3 held up. Demo ladder: 3 (Standard: 10 over 14 days).
+ People close as usual; listed reviewers approve.
+18:07:10 who-can-close "Teleportation" (does not exist): "I do not know that request type. Known types: VPN, Hardware, Software."
+18:07:30 why-refused HELP-159: "On 2026-12-11 at 11:50 PM EST, Kestrel's close of HELP-159 was refused: Spot check: a reviewer checks this one. This is the latest agent decision on record; later closes by people are not listed here."
+18:07:45 why-refused HELP-193: "On 2026-12-11 at 11:39 PM EST, Kestrel's close of HELP-193 was refused: Needs review again: HELP-185 was reopened by its requester at 11:38 PM EST. This is the latest agent decision on record; later closes by people are not listed here."
+18:08:03 why-refused HELP-1: "You can't see that ticket." (HELP-1 does not exist on walter-dev)
+18:08:12 why-refused HELP-99999: "You can't see that ticket."
+18:08:30 why-refused HELP-147 (a sample ticket, closed by Kestrel): "No refusal is available in the latest saved decision for HELP-147."
+18:08:39 why-refused "not a key; ../x": "Tell me a ticket key."
+
+Forge logs (B_ea_dev_forge_logs_raw.txt, V): ten lines "[earned-autonomy] tool who-can-close answered / unknown-type, tool why-refused answered / refused / no-refusal / bad-input"; no storage, write or error line.
+Agents page vs tools (V): VPN, Hardware, Software sentences match the page's roster cards (Kestrel's three reopen notes, Heron VPN Trusted by Walter [site owner], Wren HELP-181, 0 of 3). HELP-193's refusal reason matches the page's "Why it waits" row. Ticket panel for HELP-193 is the Kestrel scripted-actor panel (Start work / Try to close / Retry my queue); I did not click any of them (they act on the record), so its panel text was not compared.
+Differences worth a look (I): (1) Heron VPN: the tool says "Spot check: 6 fixed, labelled DEMO FIXTURE"; the page card says "Spot check about 1 in 5." (2) HELP-159's refusal text "Spot check: a reviewer checks this one." discloses that HELP-159 was a spot-check draw; the page marks spot checks in the awaiting list but I did not confirm HELP-159 is marked there. Boundary 7 (spot checks stay hidden) needs Walter or Codex to rule on both.

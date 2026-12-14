@@ -17,6 +17,7 @@ import ForgeReconciler, {
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 import type { AdminRequest, AdminResult, AdminView } from '../forge/admin';
+import { setupHint } from './setupHint';
 
 const App = () => {
   const [view, setView] = useState<AdminView | null>(null);
@@ -59,6 +60,7 @@ const App = () => {
       </Stack>
     );
   }
+  const hint = setupHint(view);
   /** The result of the button last pressed, shown only in its own section. */
   const result = (sec: string) => {
     if (!msg || msg.sec !== sec) return null;
@@ -81,38 +83,40 @@ const App = () => {
       <Text>Check less, on evidence. This page sets who reviews, who may grant, and what the app knows about each agent.</Text>
 
       <Heading as="h3">Quick start</Heading>
-      <Text>Four steps from an empty site to the demo. The highlighted one is next.</Text>
+      <Text>{hint.allClear ? 'Four steps from an empty site to the demo. Every setup check passes, so a step that is not done is optional.' : 'Four steps from an empty site to the demo. The highlighted one is next.'}</Text>
       {view.quickStart.map((q) => (
-        q.state === 'next' ? (
+        q.state === 'next' && !hint.allClear ? (
           <SectionMessage key={q.n} appearance="information" title={`${q.n}. ${q.title}`}>
             <Inline space="space.100" alignBlock="center"><Lozenge appearance="inprogress">NEXT</Lozenge><Text>{q.status}</Text></Inline>
             <Text>{q.detail}</Text>
+            {q.n === 1 && <Text>Needs the Kestrel app installed on this site first. The loader looks for it and asks you before it adds it.</Text>}
+            {q.n === 1 && <Button appearance="primary" isDisabled={busy} onClick={() => run('quick', { op: 'loadDemo' })}>Load demo data</Button>}
+            {q.n === 3 && <Button appearance="primary" isDisabled={busy} onClick={() => run('quick', { op: 'prepareWorkflow' })}>Prepare the demo workflow</Button>}
+            {q.n === 4 && <Button appearance="primary" isDisabled={busy} onClick={() => run('quick', { op: 'makeMeReviewer' })}>Make me the reviewer and granter</Button>}
           </SectionMessage>
         ) : (
           <Box key={q.n}>
             <Inline space="space.100" alignBlock="center">
-              <Lozenge appearance={q.state === 'done' ? 'success' : 'default'}>{q.state === 'done' ? 'DONE' : 'LATER'}</Lozenge>
+              <Lozenge appearance={q.state === 'done' ? 'success' : 'default'}>{q.state === 'done' ? 'DONE' : q.state === 'next' ? 'OPTIONAL' : 'LATER'}</Lozenge>
               <Text>{`${q.n}. ${q.title}: ${q.status}`}</Text>
             </Inline>
             <Text>{q.detail}</Text>
+            {q.n === 4 && q.state === 'waiting' && <Button isDisabled={busy} onClick={() => run('quick', { op: 'makeMeReviewer' })}>Make me the reviewer and granter</Button>}
           </Box>
         )
       ))}
-      <Inline space="space.100">
-        <Button appearance="primary" isDisabled={busy} onClick={() => run('quick', { op: 'makeMeReviewer' })}>Make me the reviewer and granter</Button>
-      </Inline>
       {result('quick')}
 
       <Heading as="h3">Demo data</Heading>
       <Text>Try it on a copy project first. Everything seeded is labelled SAMPLE, and Reset deletes only SAMPLE items, bindings and Demo grants.</Text>
       <Inline space="space.100">
-        <Button appearance="primary" isDisabled={busy} onClick={() => run('demo', { op: 'loadDemo' })}>Load demo data</Button>
+        <Button isDisabled={busy} onClick={() => run('demo', { op: 'loadDemo' })}>Load demo data</Button>
         <Button appearance="danger" isDisabled={busy || !view.demoLoaded} onClick={() => run('demo', { op: 'resetDemo' })}>Reset demo</Button>
         <Button isDisabled={busy} onClick={() => run('demo', { op: 'reconcileNow' })}>Run the check now</Button>
       </Inline>
       {view.helpProjectExists && (
         <Inline space="space.100" alignBlock="center">
-          <Button appearance="primary" isDisabled={busy} onClick={() => run('demo', { op: 'prepareWorkflow' })}>Prepare the demo workflow</Button>
+          <Button isDisabled={busy} onClick={() => run('demo', { op: 'prepareWorkflow' })}>Prepare the demo workflow</Button>
           <Text>Adds the Ready for review status and puts the close gate on every move into Done, in the sample project only. It shows what it will change first.</Text>
         </Inline>
       )}
@@ -120,10 +124,15 @@ const App = () => {
 
       <Heading as="h2">Detailed setup check</Heading>
       <Heading as="h3">Setup check</Heading>
+      <Inline space="space.100" alignBlock="center">
+        <Lozenge appearance={hint.allClear ? 'success' : 'inprogress'}>{hint.allClear ? 'DONE' : 'NEXT'}</Lozenge>
+        <Text>{hint.next}</Text>
+      </Inline>
+      <Text>{`${hint.passing} of ${hint.total} checks pass.`}</Text>
       <SectionMessage appearance={view.setup.coverageVerified ? 'success' : 'warning'} title={view.setup.coverageVerified ? 'Validator active on every path into Done' : 'Not yet verified'}>
         {view.setup.items.map((i, k) => <Text key={k}>{`${i.ok ? 'Yes' : 'Missing'}: ${i.text}`}</Text>)}
       </SectionMessage>
-      <Text>The three path results below are read from the validator's own decision record. They cannot be ticked by hand.</Text>
+      <Text>The three path results above are read from the validator's own decision record. They cannot be ticked by hand.</Text>
       <Inline space="space.100">
         <Button isDisabled={busy} onClick={() => run('setup', { op: 'storageSelfTest' })}>Run the storage self-test</Button>
       </Inline>
@@ -142,7 +151,6 @@ const App = () => {
         <Textfield placeholder="Test ticket key, for example HELP-90" {...register('probeIssue')} />
         <Button isDisabled={busy || !f.probePath} onClick={() => run('setup', { op: 'armPathProbe', path: f.probePath, issue: v('probeIssue') })}>Arm this path, then move the ticket into Done</Button>
       </Inline>
-      {view.setup.paths.map((p) => <Text key={p.path}>{`${p.path}: ${p.result}${p.issue ? ` (${p.issue})` : ''}`}</Text>)}
 
       {result('setup')}
       <Heading as="h3">Agents and declared versions</Heading>

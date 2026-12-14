@@ -1,0 +1,702 @@
+{
+ "script": "d9c",
+ "lines_file": "lines_d9c.txt",
+ "frames_dir": "frames_live",
+ "pad_seconds": 0.4,
+ "card_pad_seconds": 0.6,
+ "crossfade_frames": 8,
+ "zoom": 0.03,
+ "tag": "Recorded live · Jira test sites · Dec 10 and 13 2026",
+ "shots": [
+  {
+   "id": "s01",
+   "card": {
+    "kind": "persona",
+    "title": "Which tickets should an AI agent close on its own?",
+    "name": "Maya",
+    "avatar": "M",
+    "role": "IT support lead · Jira Service Management",
+    "tag": "Demo persona · sample data"
+   }
+  },
+  {
+   "id": "s02",
+   "card": {
+    "kind": "sequence",
+    "weights": [
+     3,
+     3,
+     1.5,
+     2.5,
+     3
+    ],
+    "parts": [
+     {
+      "kind": "strike",
+      "rows": [
+       "Check every close",
+       "Check none"
+      ]
+     },
+     {
+      "kind": "rule",
+      "title": "Earned Autonomy: an agent earns permission to close, one ticket type at a time",
+      "box1": "Needs review",
+      "box1_sub": "a person reviews every close",
+      "arrow_label": "3 closes approved by a person, none reopened (demo threshold)",
+      "box2": "Maya grants",
+      "box3": "Trusted",
+      "box3_sub": "spot checks continue",
+      "return_label": [
+       "Requester reopens within 30 days of the agent's close",
+       "once Jira processes it"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "card": {
+    "kind": "cast",
+    "footer": "One test account plays Maya and Leo",
+    "tiles": [
+     {
+      "name": "Kestrel",
+      "avatar": "kestrel",
+      "role": "Scripted actor, not an AI"
+     },
+     {
+      "name": "Leo",
+      "avatar": "L",
+      "role": "New hire · needs VPN access"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "images": [
+    {
+     "file": "f01_help164_kestrel_panel.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      530
+     ],
+     "frac": 0.19,
+     "on_screen": [
+      "Kestrel",
+      "SCRIPTED ACTOR"
+     ],
+     "chip": "HELP-164 · Leo's VPN request",
+     "caption": "Live development test site · sample requests · Kestrel is scripted"
+    },
+    {
+     "file": "f02_help164_refused.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      545
+     ],
+     "on_screen": [
+      "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for VPN."
+     ],
+     "chip": "HELP-164 · Leo's VPN request",
+     "caption": "Live development test site · sample requests · Kestrel is scripted",
+     "frac": 0.37,
+     "push": [
+      0,
+      0.55
+     ],
+     "xf": 4
+    },
+    {
+     "file": "f02_help164_refused.jpg",
+     "crop": [
+      350,
+      375,
+      890,
+      545
+     ],
+     "on_screen": [
+      "Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for VPN."
+     ],
+     "chip": "HELP-164 · Leo's VPN request",
+     "caption": [
+      "Live development test site · sample requests · Kestrel is scripted",
+      "Forge validator on every transition into Done · our configured workflow · rostered agents"
+     ],
+     "push": [
+      0.55,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "images": [
+    {
+     "file": "f03_agents_44.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      506
+     ],
+     "on_screen": [
+      "44 tickets awaiting review"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "images": [
+    {
+     "file": "f05_roster_0of3.jpg",
+     "crop": [
+      400,
+      130,
+      780,
+      330
+     ],
+     "on_screen": [
+      "VPN",
+      "Needs review",
+      "0 of 3 approved"
+     ],
+     "chip": "VPN · 0 of 3 (demo threshold)"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "images": [
+    {
+     "file": "f06_help124_needs_review.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      640
+     ],
+     "frac": 0.6,
+     "on_screen": [
+      "Approve"
+     ],
+     "caption": "HELP-124 · one of 3 sample VPN approvals"
+    },
+    {
+     "file": "f07_help124_approved.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      510
+     ],
+     "on_screen": [
+      "Future VPN tickets require review"
+     ],
+     "caption": "HELP-124 · one of 3 sample VPN approvals"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "images": [
+    {
+     "file": "f08_agents_41.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      610
+     ],
+     "on_screen": [
+      "41 tickets awaiting review",
+      "44 -> 41 after 3 approvals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "images": [
+    {
+     "file": "f09_proposal.jpg",
+     "crop": [
+      386,
+      540,
+      1198,
+      662
+     ],
+     "frac": 0.2,
+     "on_screen": [
+      "Kestrel can now be allowed to close VPN tickets",
+      "3 of 3 approved by a person and not reopened",
+      "Let Kestrel close VPN tickets"
+     ]
+    },
+    {
+     "file": "f10_granted.jpg",
+     "crop": [
+      386,
+      478,
+      1198,
+      595
+     ],
+     "on_screen": [
+      "Granted. The record keeps who granted it and the reviews that earned it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "images": [
+    {
+     "file": "f11_retry_32_9.jpg",
+     "crop": [
+      355,
+      405,
+      885,
+      665
+     ],
+     "on_screen": [
+      "Kestrel closed 32 and was refused on 9.",
+      "HELP-158 to 163",
+      "Spot check: a reviewer checks this one.",
+      "(caption) 32 closed, 6 fixed demo spot checks, 3 Hardware tickets"
+     ],
+     "caption": "32 closed · 6 fixed demo spot checks · 3 Hardware tickets still need review"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "images": [
+    {
+     "file": "f13_chart_41_9.jpg",
+     "crop": [
+      664,
+      130,
+      1198,
+      470
+     ],
+     "on_screen": [
+      "44",
+      "41 after 3 approvals",
+      "grant",
+      "9 after Kestrel retries"
+     ],
+     "chip": "Tickets awaiting review"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "images": [
+    {
+     "file": "f14_help164_closed_by_kestrel.jpg",
+     "crop": [
+      372,
+      375,
+      866,
+      665
+     ],
+     "on_screen": [
+      "HELP-164",
+      "Trusted close",
+      "Closed by Kestrel. Counts as a Trusted close."
+     ],
+     "chip": "HELP-164 · closed by Kestrel",
+     "frac": 0.28
+    },
+    {
+     "file": "f15_reopen_menu.jpg",
+     "crop": [
+      930,
+      115,
+      1170,
+      262
+     ],
+     "on_screen": [
+      "Reopened",
+      "In Progress"
+     ],
+     "chip": "HELP-164 · Leo reopens",
+     "frac": 0.4
+    },
+    {
+     "file": "f16_reopened.jpg",
+     "crop": [
+      930,
+      115,
+      1250,
+      165
+     ],
+     "chip": "HELP-164 · Leo reopens",
+     "on_screen": [
+      "In Progress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "images": [
+    {
+     "file": "f17_help166_refused_names_164.jpg",
+     "crop": [
+      352,
+      400,
+      884,
+      512
+     ],
+     "on_screen": [
+      "Kestrel can't close this ticket. Needs review again: HELP-164 was reopened by its requester at 5:44 PM EST."
+     ],
+     "chip": "HELP-166 · another VPN request",
+     "caption": "The refusal names HELP-164 · Leo's reopened request"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "images": [
+    {
+     "file": "f21_agents_10.jpg",
+     "crop": [
+      386,
+      330,
+      1198,
+      620
+     ],
+     "frac": 0.45,
+     "on_screen": [
+      "10 tickets awaiting review",
+      "9 -> 10 after HELP-164's requester reopens"
+     ]
+    },
+    {
+     "file": "f22_chart_10.jpg",
+     "crop": [
+      619,
+      165,
+      1198,
+      470
+     ],
+     "on_screen": [
+      "10",
+      "amber marker"
+     ],
+     "chip": "Tickets awaiting review"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "images": [
+    {
+     "file": "f24_help164_panel_before_reopen_card.jpg",
+     "crop": [
+      372,
+      100,
+      866,
+      505
+     ],
+     "chip": "HELP-164 · open again",
+     "on_screen": [
+      "Earned Autonomy",
+      "Needs review",
+      "Kestrel · VPN",
+      "Kestrel's VPN tickets need review again",
+      "HELP-164 reopened by requester, 5:44 PM EST",
+      "You filed this request, so a different reviewer must approve it.",
+      "Before the reopen · Trusted close"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "images": [
+    {
+     "file": "../frames_live_d9/f30.jpg",
+     "crop": [
+      842,
+      60,
+      1272,
+      665
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "Agent Manager",
+      "Who can close VPN tickets? (typed, not sent)"
+     ],
+     "chip": "Rovo chat · Agent Manager (read-only)",
+     "caption": "Live site one-atlas-ezxx · production build 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents",
+     "frac": 0.13
+    },
+    {
+     "file": "../frames_live_d9c/f31_redacted.png",
+     "crop": [
+      842,
+      125,
+      1272,
+      478
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "Who can close VPN tickets?",
+      "Kestrel, Heron and Wren statuses; People close as usual"
+     ],
+     "chip": "Rovo chat · Agent Manager (read-only)",
+     "caption": "Live site one-atlas-ezxx · production build 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents",
+     "frac": 0.655
+    },
+    {
+     "file": "../frames_live_d9/f32.jpg",
+     "crop": [
+      400,
+      150,
+      780,
+      488
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "Kestrel VPN Needs review again (HELP-41)",
+      "Heron VPN Trusted"
+     ],
+     "chip": "Agents page · Kestrel and Heron's VPN statuses",
+     "caption": "Live site one-atlas-ezxx · production build 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "images": [
+    {
+     "file": "../frames_live_d9/f33.jpg",
+     "crop": [
+      842,
+      120,
+      1272,
+      445
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "Why was HELP-42 refused?",
+      "On 2026-12-13 at 9:39 AM EST, Kestrel's close of HELP-42 was refused: Needs review: Kestrel is not yet trusted for Hardware."
+     ],
+     "chip": "Rovo chat · why was HELP-42 refused?",
+     "caption": "Live site one-atlas-ezxx · production build 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "images": [
+    {
+     "file": "../frames_live_d9/f34.jpg",
+     "crop": [
+      842,
+      120,
+      1272,
+      350
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "Approve Kestrel for VPN",
+      "Grants and approvals happen on the Agents page, by a person."
+     ],
+     "chip": "People grant trust on the Agents page and approve closes in the ticket panel.",
+     "caption": "Live site one-atlas-ezxx · production build 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "images": [
+    {
+     "file": "../frames_live_d9/f36_prod_raw_1280x609.jpg",
+     "crop": [
+      30,
+      90,
+      765,
+      545
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "who-can-close, why-refused",
+      "READ-ONLY, IDEMPOTENT"
+     ],
+     "chip": "MCP test client · production install",
+     "caption": "one-atlas-ezxx · production 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents",
+     "frac": 0.38
+    },
+    {
+     "file": "../frames_live_d9/f37_prod_raw_1280x609.jpg",
+     "crop": [
+      832,
+      265,
+      1250,
+      545
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "TOOLS/CALL who-can-close",
+      "OK",
+      "requestType VPN"
+     ],
+     "chip": "MCP test client · production install",
+     "caption": "one-atlas-ezxx · production 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents",
+     "frac": 0.27
+    },
+    {
+     "file": "../frames_live_d9c/f37_prod_raw_1280x609_redacted.png",
+     "crop": [
+      408,
+      90,
+      1250,
+      545
+     ],
+     "maxh": 760,
+     "on_screen": [
+      "call evidence right, result text left"
+     ],
+     "chip": "MCP test client · production install",
+     "caption": "one-atlas-ezxx · production 2.2.0 · Dec 13 2026 · Kestrel scripted · Heron, Wren sample agents"
+    }
+   ],
+   "note": "MCP shot: production 2.2.0 on one-atlas-ezxx (P4_MCP_PRODUCTION_REPORT.md); raw 1280x609 captures, cropped only"
+  },
+  {
+   "id": "s20",
+   "card": {
+    "kind": "built",
+    "title": "What we built",
+    "weights": [
+     1.5,
+     1,
+     1.5,
+     1,
+     2,
+     1.5,
+     2
+    ],
+    "rows": [
+     "2 Forge apps: Earned Autonomy + Kestrel (scripted actor)",
+     "Footage: development test site; Agent Manager chat and MCP test on one-atlas-ezxx (production build {build}, Dec 13)",
+     "Rerun: fresh site, production build 2.0.0, workflow set up by hand",
+     "{tests} automated tests (fake Jira, in-memory storage) · build {build}"
+    ],
+    "block": {
+     "label": "REPLAY · simulated",
+     "rows": [
+      "4–7% fewer severity-weighted wrong closes than random checks at the same review budget (original rule)",
+      "Shipped stricter rule: 8–10% fewer at its own matched budget (post-hoc) · 83–90 reviews per 100 tickets",
+      "Reviewing everything caught more"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s21",
+   "card": {
+    "kind": "columns",
+    "reveal": true,
+    "weights": [
+     29,
+     9,
+     21
+    ],
+    "columns": [
+     {
+      "head": "The company",
+      "body": [
+       "Switch on an agent and stay in control",
+       "Review less only where it has proven itself",
+       "A reason for every close"
+      ]
+     },
+     {
+      "head": "Employees",
+      "body": [
+       "When they reopen a ticket, it counts"
+      ]
+     },
+     {
+      "head": "Atlassian and builders (our view)",
+      "body": [
+       "Agent controls inside Jira's own workflow",
+       "For any agent with its own Jira account"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "card": {
+    "kind": "sequence",
+    "weights": [
+     2.6,
+     2.6,
+     3,
+     7
+    ],
+    "parts": [
+     {
+      "kind": "steps",
+      "reveal": true,
+      "steps": [
+       {
+        "head": "Kestrel trusted for VPN",
+        "sub": "Maya, for VPN only",
+        "tone": "good"
+       },
+       {
+        "head": "HELP-164 reopened",
+        "sub": "by its requester",
+        "tone": "warn"
+       },
+       {
+        "head": "VPN back on review",
+        "sub": "Kestrel's next VPN close is refused",
+        "tone": "alert"
+       }
+      ]
+     },
+     {
+      "kind": "headline",
+      "title": "Earned Autonomy for Jira",
+      "sub": "Agents earn trust from people, one ticket type at a time."
+     }
+    ]
+   }
+  }
+ ],
+ "end_card": {
+  "seconds": 5.0,
+  "background": "#0B4F4A",
+  "title": "Earned Autonomy for Jira",
+  "tagline": "Agents earn the right to close, one ticket type at a time.",
+  "disclosures": [
+   "Sample tickets; one account plays Maya and Leo",
+   "Kestrel is a script, not an AI",
+   "Synthetic voice (ElevenLabs)",
+   "Built on Atlassian Forge",
+   "Not affiliated with Atlassian"
+  ]
+ },
+ "_notes": "Draft 9 = draft 8 + bonus segment (s16 to s19). Frames for s16 to s19 are in ../frames_live_d9 (captured Dec 13 2026, see CAPTURE_NOTES_D9.md). Rovo shots: production 2.2.0 on one-atlas-ezxx. MCP shot: production 2.2.0 on one-atlas-ezxx too (raw 1280x609 captures). Test count and build number live in 'facts' and are substituted into the s20 card at render. 'maxh' caps an image's scaled height so a caption fits. Unknown keys (note, on_screen, facts) are ignored by render.py. Render needs voice dir files sNN.wav named by shot id. Draft 9c: no surname on screen. s16 image 2 uses ../frames_live_d9c/f31_redacted.png (grey bar), s16 image 3 is a tighter crop of f32, s19 image 3 uses ../frames_live_d9c/f37_prod_raw_1280x609_redacted.png (grey bar).",
+ "facts": {
+  "tests": "836",
+  "build": "2.2.0"
+ }
+}

@@ -1,0 +1,11 @@
+
+INFO    2026-12-12T23:06:07.306Z 27597cda-8a24-47ad-873b-8301b0c49034 [earned-autonomy] tool who-can-close answered
+INFO    2026-12-12T23:06:35.639Z 31fac6e6-98d0-4887-b137-243667cd13e8 [earned-autonomy] tool who-can-close answered
+INFO    2026-12-12T23:06:51.742Z 443cdc52-175c-4e73-9381-a1117b4e8023 [earned-autonomy] tool who-can-close answered
+INFO    2026-12-12T23:07:07.683Z e5006fac-67e5-444d-ad6c-2db1123667f3 [earned-autonomy] tool who-can-close unknown-type
+INFO    2026-12-12T23:07:30.532Z 8820ce14-fce5-4945-be5e-ddab6c2055d6 [earned-autonomy] tool why-refused answered
+INFO    2026-12-12T23:07:43.889Z 8c228c4c-5adf-411e-8e25-e9cff4310498 [earned-autonomy] tool why-refused answered
+INFO    2026-12-12T23:08:00.729Z b56068f6-1dbc-4bcc-9b81-8b0d81a818c0 [earned-autonomy] tool why-refused refused
+INFO    2026-12-12T23:08:09.512Z 10f65dc1-27ba-418b-afd0-192a78e0cbca [earned-autonomy] tool why-refused refused
+INFO    2026-12-12T23:08:27.597Z 0bc1be8d-ec68-4165-8f99-f253714040ab [earned-autonomy] tool why-refused no-refusal
+INFO    2026-12-12T23:08:36.309Z 755507d4-0009-4240-ab2c-ab5927035bdf [earned-autonomy] tool why-refused bad-input

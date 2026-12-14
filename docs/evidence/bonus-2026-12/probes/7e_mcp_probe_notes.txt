@@ -1,0 +1,21 @@
+P2 MCP probe, 2026-12-11. V = seen. No tokens, no emails recorded.
+
+ADMIN (V). Atlassian Administration > one-atlas-ezxx org > Apps > Sites > one-atlas-ezxx > Site settings > Connected apps > "EA bonus probe" (DEV) > View app details > TOOLS.
+Before: "Expose tools to MCP-compatible apps" [Disabled]. Text: "Allow MCP-compatible apps to use this app's tools. Enabling this gives access to perform any action the app is capable of, on behalf of users." Button "Enable tools". (7e_admin_switch_before.jpg)
+The switch is per app per site; no wider switch was offered on that page.
+Click: dialog "Enable tools" - "Enabling this will allow MCP-compatible apps to use this app's tools. Are you sure you want to enable tools?" [Cancel] [Enable] (7e_admin_enable_dialog.jpg). Clicked Enable.
+After: [Enabled], button "Disable tools" (7e_admin_switch_after.jpg).
+
+INSPECTOR (V). @modelcontextprotocol/inspector 2.19.0 (npm latest; npm warned EBADENGINE: needs node ^24.22.1, have 24.19.0; it ran). Started: --web --transport http --server-url https://mcp.atlassian.com/forge/abf794ad-eeb1-450d-b899-b64399b2d1db. UI at http://127.0.0.1:6274. Clicking Connect redirected to auth.atlassian.com/consent (endpoint reached, OAuth discovery worked).
+Inspector printed "Opening browser..." at start: it uses the system default browser (HKCU UrlAssociations http = MSEdgeHTM, i.e. Edge). An Edge window titled "... and 1 more page" exists; I cannot tell whether it is the Inspector's page (I) and did not use or touch Edge. All steps were done in Chrome by opening 127.0.0.1:6274 myself. Inspector processes (node 44264 and its cmd wrapper 27200) were stopped by pid.
+
+CONSENT SCREEN (V, 7e_oauth_consent_NOT_APPROVED.jpg), verbatim:
+  "MCP Inspector is requesting access to EA bonus probe"
+  Name: MCP Inspector   Domains: http://127.0.0.1:6274/oauth/callback
+  Site (For Jira, Confluence and other tools): One-atlas-ezxx | one-atlas-ezxx.atlassian.net
+  Permissions: "EA bonus probe will have these permissions on your behalf in Atlassian products: Read, Write, and Search"
+  "By accepting, you agree to Atlassian's privacy policy and terms of use for the MCP Server, and the applicable developer's privacy policy and terms of use for EA bonus probe."  [Cancel] [Accept]
+NOT approved: the brief allows only the probe-echo action and read access to Jira work; the screen says Read, Write, and Search (generic wording, no scope list, no tool list; I: it is the MCP server's generic label, the app's manifest has only read:jira-work). Stopped per the brief. Nothing clicked on this screen; tab closed.
+Consequently NOT RUN: tools/list, tools/call, forge logs for an MCP call.
+
+WALTER-DEV (V). Admin > walter-dev org > Sites > walter-dev > Connected apps > "Earned Autonomy" (DEV, version shown 2.27.0) > View app details: TOOLS "Expose tools to MCP-compatible apps" [Disabled], button "Enable tools". Same switch is shown although walter-dev has no Rovo (I: the switch is shown for every Forge app; whether it would work there is untested). Not clicked.

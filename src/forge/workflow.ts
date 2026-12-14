@@ -67,6 +67,17 @@ const sortKeys = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v as Obj).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, sortKeys(x)])) : v;
 const stable = (v: unknown): string => JSON.stringify(sortKeys(v));
 const sha = (v: unknown): string => createHash('sha256').update(stable(v)).digest('hex');
+/**
+ * The hash the preview and the apply compare. Live (development site, Dec 13 2026, F5): POST /workflows returns a new UUID in
+ * `transitions[].transitionScreen.id` on EVERY read of an unchanged workflow (a never-edited and an edited one alike); everything else,
+ * the version ID, validator and post-function rule IDs included, read the same. That one ID is left out of the comparison only; the
+ * payload sent to Jira is unchanged, and a change to the screen itself (its parameters) still counts.
+ */
+export const comparedHash = (payload: WorkflowBody): string => {
+  const c = JSON.parse(JSON.stringify(payload)) as Obj;
+  for (const w of arr(c.workflows)) for (const t of arr(obj(w).transitions)) if (obj(t).transitionScreen && typeof obj(t).transitionScreen === 'object') delete obj(obj(t).transitionScreen).id;
+  return sha(c);
+};
 /** A rule that Jira reports as switched off (the flag is `disabled`, as a boolean or the string "true"; on the rule or in its parameters). */
 const isOff = (v: unknown): boolean => {
   const o = obj(v);
@@ -211,6 +222,10 @@ interface Pending {
   payloadHash: string;
   expires: number;
 }
+
+/** The one log line of a "changed" refusal (F5): which of the three compared values differed, as booleans only. No path, no value. */
+const staleLine = (same: { workflowId: boolean; versionId: boolean; payload: boolean }): string =>
+  `[earned-autonomy] workflow apply refused as changed ${JSON.stringify({ sameWorkflowId: same.workflowId, sameVersionId: same.versionId, samePayload: same.payload })}`;
 export const PREVIEW_MS = 10 * 60 * 1000;
 const pendingKey = (who: string, token: string): string => `wfprev#${who}#${token}`;
 const claimKey = (token: string): string => `wfclaim#${token}`;
@@ -346,7 +361,10 @@ export async function prepareWorkflow(deps: PrepareDeps, o: PrepareOpts): Promis
     if (!p || p.token !== o.confirmToken || p.who !== o.who || p.projectId !== found.projectId) return refuse('There is no matching preview (it may have expired or been used). Preview again.');
     expires = p.expires;
     if (deps.now() > expires) return refuse('The preview expired. Preview again.');
-    if (plan.payload === null || p.workflowId !== workflowId || p.versionId !== versionId || p.payloadHash !== sha(plan.payload)) return refuse('The workflow changed. Preview again.');
+    if (plan.payload === null || p.workflowId !== workflowId || p.versionId !== versionId || p.payloadHash !== comparedHash(plan.payload)) {
+      console.log(staleLine({ workflowId: p.workflowId === workflowId, versionId: p.versionId === versionId, payload: plan.payload !== null && p.payloadHash === comparedHash(plan.payload) }));
+      return refuse('The workflow changed. Preview again.');
+    }
   }
   if (plan.payload === null) {
     return { ok: true, message: `The workflow "${found.name}" is already prepared: nothing to change.`, guided: [], ready: true };
@@ -359,7 +377,7 @@ export async function prepareWorkflow(deps: PrepareDeps, o: PrepareOpts): Promis
   const untested = plan.createsStatus ? [`Not live-tested: this site has no status "${READY_NAME}", so this change creates it. Jira's check passed, but this branch has not run on a real site.`] : [];
   if (o.confirmToken === undefined) {
     await sweep(deps);
-    const pending: Pending = { token, who: o.who, projectId: found.projectId, workflowId, versionId, payloadHash: sha(plan.payload), expires: deps.now() + PREVIEW_MS };
+    const pending: Pending = { token, who: o.who, projectId: found.projectId, workflowId, versionId, payloadHash: comparedHash(plan.payload), expires: deps.now() + PREVIEW_MS };
     await deps.store.kv.set(key, pending, { ttlSeconds: PREVIEW_MS / 1000 + 60 });
     return {
       ok: true,

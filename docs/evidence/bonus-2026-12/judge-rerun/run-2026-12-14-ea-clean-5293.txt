@@ -1,0 +1,66 @@
+J2 judge re-run, text evidence. Site ea-clean-5293 (new free Jira Service Management site, second account). Mon 2026-12-14, machine clock (EST). Chrome only. All lines seen (V) unless marked (I).
+No email, account ID, token or surname is recorded here. Owner's name is written <owner>.
+
+VERSIONS (Atlassian Administration > Connected apps > View app details, "Version: Up to date")
+- Earned Autonomy 2.3.0 (V). Kestrel scripted actor 2.1.0 (V).
+- The developer.atlassian.com install page itself showed no version number (V). Jira "Manage apps" says "App management has moved to Administration" and has a "Take me there" button (V).
+
+CONSENT / PERMISSIONS LISTED (on the app page before "Get app"; no separate consent screen after Install)
+- Earned Autonomy: View Jira issue data; Create and manage issues; View user profiles; Manage Jira global settings; App Storage scope; View Jira Service Management request data; Create and manage Jira Service Management requests; Manage Jira Service Management customers and organizations.
+- Kestrel: View Jira issue data; Create and manage issues; View user profiles.
+- Install dialog: "Install '<app>' by Lucumax", "This only lists sites that you are an admin of.", yellow "Only install apps from developers you trust". No terms checkbox, no payment, no trial seen at site creation.
+
+TIMES
+13:38:33 pressed Continue on workspace name (name replaced; the form pre-filled a name derived from the account address)
+13:39:12 first "Get app" click, dropdown listed only ea-clean-4817 (new site not listed yet); cancelled, nothing installed
+13:39:49 FIRST INSTALL CLICK (Earned Autonomy on ea-clean-5293), "Installation successful" about 40-60 s later
+13:41:02 Kestrel install click, "Installation successful"
+13:43:13 Load demo data, 2nd press (after roster add)
+13:46:33 Load demo data, 3rd press (tickets); "3 of 60", 11, 27, 39, 55, then "Demo data loaded: 60 SAMPLE requests." about 13:50
+13:50:50 Prepare the demo workflow (preview)
+13:51:04 Apply these changes (once)
+13:53:17 Start work; "Kestrel started work on 45 ticket(s)." about 13:55
+13:55:06 first refusal (Try to close) = 15 min 17 s after first install click
+13:57:50 Retry my queue (after 3 approvals and grant); result about 13:59
+14:00:03 HELP-41 reopened (Reopened -> In Progress)
+14:00:45 second refusal (HELP-43) = 20 min 56 s after first install click; 42 s after the reopen
+
+APPLY (the test)
+Preview text: Ready to change the workflow "HELP: Default ESM workflow for Jira Service Management" of HELP. Jira's check found no errors. Nothing has been changed yet. The preview is good for 10 minutes.
+ Create the status "Ready for review" (category In Progress) and add it to this workflow. / Add the move "Ask for review": In Progress to Ready for review. / Add the move "Back to work": Ready for review to In Progress. / Let the existing move "Resolved" (In Progress to Done) also start from Ready for review. / Put the close gate on "Resolved": Pending to Done. / Put the close gate on "Resolved": In Progress, Ready for review to Done. / Not live-tested: this site has no status "Ready for review", so this change creates it. Jira's check passed, but this branch has not run on a real site.
+Apply result (13:51:04): Changed the workflow "HELP: Default ESM workflow for Jira Service Management" of HELP. Jira accepted the update, and reading it back shows the new status, the moves and the close gate on every move into Done.
+ (The preview list and the "Not live-tested" line stay on screen after the success message.)
+Second press of Prepare: The workflow "HELP: Default ESM workflow for Jira Service Management" is already prepared: nothing t[o change] (text cut at 100 characters in the accessibility tree; same message as J1).
+Workflow checked read-only (text view and editor, nothing saved, Update workflow stayed disabled): status Ready for review (10004) present; moves Ask for review (142) In Progress to Ready for review; Back to work (143) Ready for review to In Progress; Resolved (121) from In Progress and Ready for review to Done; Resolved (131) Pending to Done. Rules panel, "Validate details (1)": "Earned Autonomy close gate" on move 121 and move 131. There is no move named "Close" (the brief expected one; the preview never listed it).
+
+REFUSAL 1 (HELP-41, Kestrel panel)
+"Kestrel can't close this ticket. Needs review: Kestrel is not yet trusted for VPN."
+ALLOW
+HELP-1, HELP-2, HELP-3: Approve -> status Done; panel "Future VPN tickets require review" / "Closed by <owner> after review." (HELP-1 panel showed "Approving..." then "Loading" then Done).
+Agents page: "Kestrel can now be allowed to close VPN tickets", "3 of 3 approved by a person and not reopened. Trusted starts only when you allow it.", "3 reviews is a small sample, so spot checks continue.", button "Let Kestrel close VPN tickets" -> "Working..." -> "Granted. The record keeps who granted it and the reviews that earned it." VPN cell: Trusted, "Spot check about 1 in 5. Granted by <owner>."
+Retry my queue (HELP-41 panel): "Kestrel closed 32 and was refused on 9." Refused: HELP-35 to HELP-40 "Spot check: a reviewer checks this one."; HELP-42, HELP-44, HELP-45 "Needs review: Kestrel is not yet trusted for Hardware."
+
+AGENTS PAGE BEFORE THE REOPEN (about 13:59 to 14:00)
+Tile: "9 tickets awaiting review / 41 -> 9 . after Kestrel retries", "32 closed by Kestrel / Includes any ticket reopened since."
+Table "Tickets awaiting review (9)  Oldest first. Spot checks are marked."
+ Row 1: HELP-35 to HELP-40 (6) | VPN | label "Spot check" (eye icon) | waiting 4 min | "Spot check: a reviewer checks this one." tag DEMO FIXTURE
+ Row 2: HELP-42, HELP-44, HELP-45 (3) | Hardware | label "Needs review" | 4 min | "Needs review: Kestrel is not yet trusted for Hardware."
+Grid also shows seeded SAMPLE cells: Kestrel Software "Trusted", Kestrel Hardware "Needs review 2 of 3 approved", Heron VPN "Trusted".
+Chart steps: 8, 7, 44, 43, 41 ("after 2 approvals" label although 3 approvals were made), grant, 9 ("after Kestrel retries").
+
+REFUSAL 2 (HELP-43 Kestrel panel, 14:00:45)
+"Kestrel can't close this ticket. Needs review again: HELP-41 was reopened by its requester at 2:00 PM EST."
+AGENTS PAGE AFTER THE REOPEN
+"Tickets awaiting review (10)"; row "HELP-35 to HELP-41 (7) | VPN | Needs review | 6 min | Needs review again: HELP-41 was reopened by its requester at 2:00 PM EST."; no "Spot check" label (the six are folded into the row, same as J1); row "HELP-42, HELP-44, HELP-45 (3) | Hardware | Needs review".
+
+SETUP CHECK (admin page, 14:01)
+"6 of 12 checks pass." Missing: automation rule actors not listed; "15 close(s) got past a refusal or have no validator decision: the validator is not on that path."; storage self-test not run; Native Jira transition, REST transition as the actor, Bulk transition: not started. "Yes: 3 agent(s) on the roster." Preset line reads "Demo ladder (SIMULATED)".
+
+ROVO (look only)
+App switcher: Home, Jira Service Management, Assets, Customer Service Management, Trello, Teams, Administration; no Rovo entry (V). Space sidebar has "AI agents" with a premium diamond and the request-type "Create request type" menu offers "Create using Rovo" (V, not pressed). Rovo chat itself was not opened or tested.
+
+OTHER SEEN
+- Sign-up page showed "Welcome back" and listed two existing sites for the signed-in account: walter-dev and ea-clean-4817 (V; neither opened). The address shown starts "ing". The install dropdown listed only ea-clean-4817 and ea-clean-5293.
+- Onboarding question "What kind of work do you do?" has no skip; answered IT support (as in J1).
+- Request types were created by hand (Create blank, Name, Portal group General, Add to space): VPN, Hardware, Software, all on "HELP: Default ESM workflow".
+- First attempt to create Software typed before the form had opened; keystrokes landed on the Work types page; no change was made (request types list checked: only Hardware and VPN existed).

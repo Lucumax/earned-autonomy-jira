@@ -1,0 +1,9 @@
+# Admin page text after the three arm-and-run probes and "Run the check now" (walter-dev, development 2.26.0, 2026-12-12 ~02:00Z)
+Run the check now: "Checked 53 ticket(s), wrote 1 record(s)."
+Setup check NEXT line: "Do quick start step 3 first: Prepare the demo workflow. Most lines below turn green as you go."
+12 of 12 checks pass.
+Yes: Native Jira transition: validator ran (test ticket HELP-184).
+Yes: REST transition as the actor: validator ran (test ticket HELP-62).
+Yes: Bulk transition: validator ran (test ticket HELP-63).
+Yes: No close has got past a refusal or the validator.
+Quick start step 3 "Prepare the demo workflow" still reads NEXT / "Not done" although the workflow was prepared by hand on Dec 9 and all three paths verify (not pressed).

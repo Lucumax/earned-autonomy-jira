@@ -1,0 +1,17 @@
+PROD2 part 1 (machine clock EST, 2026-12-14)
+13:30 tree C:\Walter\AI Agents\.worktrees\eaj-bonus: git status clean
+HEAD  743a7bd8c597231fdd25f70db70f4c743bf14469 (matches)
+tree  e283b2d12b544e5dc6de1c5666cdb111876f6590 (matches)
+forge --version 14.2.0
+npm run build (static/agents-ui): built ok
+npx vitest run: 57 files passed, 842 tests passed
+npx tsc --noEmit: exit 0
+forge lint: 0 errors, 1 warning (app.rovo, MANIFEST_INVALID_RULE)
+forge deploy -e production --non-interactive 13:31:34 to 13:32:35: "Deployed Earned Autonomy to the production environment."
+  new production version: 2.3.0 (prompt text: "The version of your app [2.3.0] that was just deployed to [production]")
+  no upgrade, scope or consent prompt
+forge install list (ids and hosts only):
+  production  ea-clean-4817    Jira  version 2  Up-to-date
+  development walter-dev       Jira  version 2  Up-to-date   (not touched)
+  production  one-atlas-ezxx   Jira  version 2  Up-to-date
+tree clean after deploy; HEAD unchanged
