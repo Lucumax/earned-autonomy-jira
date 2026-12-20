@@ -3,9 +3,8 @@
 Submitted Fri Dec 11 2026; revised the same day after an independent audit; updated Dec 13 for production 2.2.0, the Rovo agent and the MCP tools, and Dec 14 for production 2.3.0 and the guided Apply (a draft until the owner approves it). Field by field; the Devpost "About" story is everything from Inspiration to Honest labels.
 
 **Name:** Earned Autonomy for Jira
-**Video:** https://youtu.be/JzvOsfLvB7s (the linked upload is the 2:58 cut, Public since Dec 11, English subtitles)
-<!-- VIDEO: update after upload -->
-The 3:44 cut (223.8 s, draft 9e, which adds the Rovo and MCP segment; docs/submission/video/RENDER_NOTES_D9.md) replaces the linked 2:58 upload once it is uploaded; until then the link shows the 2:58 cut, without that segment.
+**Video:** https://youtu.be/gHi5mTSALw4 (3:44, Public since Dec 20, includes the Rovo and MCP segment)
+The earlier 2:58 cut, submitted Dec 11 without that segment, stays up as an unlisted video at https://youtu.be/JzvOsfLvB7s.
 **Code:** https://github.com/Lucumax/earned-autonomy-jira (MIT licence)
 **Tagline:** AI agents earn the right to close tickets, one ticket type at a time, and lose it when a requester reopens a ticket they closed up to 30 days earlier and Jira has processed the reopen.
 

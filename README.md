@@ -2,8 +2,8 @@
 
 **AI agents earn the right to close Jira tickets, one ticket type at a time. When a requester reopens a ticket an agent closed up to 30 days earlier (counted from the close to the reopen), that ticket type goes back to review once Jira has processed the reopen.**
 
-**Demo video** (the linked upload is the 2:58 cut, public on YouTube since Dec 11): https://youtu.be/JzvOsfLvB7s
-The 3:44 cut (223.8 s, draft 9e, which adds the Rovo and MCP segment; see `docs/submission/video/RENDER_NOTES_D9.md`) replaces the linked 2:58 upload once it is uploaded; until then the link shows the 2:58 cut, without that segment.
+**Demo video** (3:44, public on YouTube since Dec 20, includes the Rovo and MCP segment): https://youtu.be/gHi5mTSALw4
+The earlier 2:58 cut, submitted Dec 11 without that segment, stays up as an unlisted video at https://youtu.be/JzvOsfLvB7s. Render notes: `docs/submission/video/RENDER_NOTES_D9.md`.
 
 ![Local preview of the Agents page (sample seed, real engine): tickets awaiting review step from 44 to 41 after three approvals, to 9 after the agent retries, and back to 10 after a requester reopens](docs/shots/loop2/roster_step5_1440_light.png)
 
